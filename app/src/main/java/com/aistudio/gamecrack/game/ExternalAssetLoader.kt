@@ -42,6 +42,8 @@ object ExternalAssetLoader {
     private const val MAX_GLB_BYTES = 32 * 1024 * 1024 // 32 MB safety limit
     private const val MAX_TRIANGLES = 12_000          // keeps 60 FPS on mobile GLES2
     private const val SAVED_OBJ_NAME = "imported_custom.obj"
+    private const val SAVED_GLB_MESH_NAME = "imported_player.mesh"
+    private const val MAX_SAVED_MESH_BYTES = MAX_TRIANGLES * 3 * 6 * 4
 
     suspend fun inspectAndLoad(context: Context, uri: Uri): Result<ImportedExternalAsset> = withContext(Dispatchers.IO) {
         runCatching {
@@ -88,12 +90,34 @@ object ExternalAssetLoader {
     }
 
     fun loadSavedObjIfPresent(context: Context): ImportedExternalAsset? {
+        val savedMesh = File(context.filesDir, SAVED_GLB_MESH_NAME)
+        if (savedMesh.exists() && savedMesh.length() in 24..MAX_SAVED_MESH_BYTES.toLong() && savedMesh.length() % 4L == 0L) {
+            runCatching {
+                val bytes = savedMesh.readBytes()
+                val buffer = ByteBuffer.wrap(bytes).order(ByteOrder.LITTLE_ENDIAN)
+                val vertices = FloatArray(bytes.size / 4) { buffer.float }
+                require(vertices.size >= 18 && vertices.size % 6 == 0)
+                ImportedExternalAsset(
+                    fileName = "Imported GLB character",
+                    kind = ExternalFileKind.GLB_MODEL,
+                    summary = "Karakter GLB tersimpan dan siap dimainkan.",
+                    vertexCount = vertices.size / 6,
+                    triangleCount = vertices.size / 18,
+                    meshVertices = vertices
+                )
+            }.getOrNull()?.let { return it }
+        }
         val f = File(context.filesDir, SAVED_OBJ_NAME)
         if (!f.exists() || f.length() == 0L || f.length() > MAX_OBJ_BYTES) return null
-        return runCatching {
-            val text = f.readText(Charsets.UTF_8)
-            parseObjText(f.name, text)
-        }.getOrNull()
+        return runCatching { parseObjText(f.name, f.readText(Charsets.UTF_8)) }.getOrNull()
+    }
+
+    private fun savePlayerMesh(context: Context, vertices: FloatArray) {
+        require(vertices.size >= 18 && vertices.size % 6 == 0)
+        require(vertices.size.toLong() * 4L <= MAX_SAVED_MESH_BYTES.toLong())
+        val bytes = ByteBuffer.allocate(vertices.size * 4).order(ByteOrder.LITTLE_ENDIAN)
+        vertices.forEach(bytes::putFloat)
+        FileOutputStream(File(context.filesDir, SAVED_GLB_MESH_NAME)).use { it.write(bytes.array()) }
     }
 
     private fun loadObj(context: Context, uri: Uri, fileName: String): ImportedExternalAsset {
@@ -376,10 +400,11 @@ object ExternalAssetLoader {
             vertices[i + 5] = out[i + 5]
         }
         val stats = meshes.length().toString() + " mesh, " + triangleCount + " segitiga dirender (batas performa 12.000)"
+        savePlayerMesh(context, vertices)
         return ImportedExternalAsset(
             fileName = fileName,
             kind = ExternalFileKind.GLB_MODEL,
-            summary = "Model GLB berhasil dimuat ke dunia 3D: $stats.",
+            summary = "Model GLB karakter berhasil dimuat: $stats. Geometri statis; animasi rig dan tekstur belum diterapkan.",
             vertexCount = triangleCount * 3,
             triangleCount = triangleCount,
             meshVertices = vertices
