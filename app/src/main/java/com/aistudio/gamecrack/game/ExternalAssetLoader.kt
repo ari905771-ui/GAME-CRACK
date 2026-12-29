@@ -16,6 +16,8 @@ enum class ExternalFileKind(val label: String) {
     OBJ_MODEL("Model 3D (.OBJ)"),
     GLB_MODEL("Model 3D (.GLB)"),
     GLTF_MODEL("Model 3D (.GLTF)"),
+    FBX_MODEL("Model 3D (.FBX)"),
+    ZIP_ARCHIVE("Arsip ZIP / Paket Model 3D"),
     TEXTURE_IMAGE("Tekstur Gambar"),
     CITY_JSON("Blueprint Kota (.JSON)"),
     CHARACTER_JSON("Profil Karakter (.JSON)"),
@@ -49,6 +51,8 @@ object ExternalAssetLoader {
                 lower.endsWith(".obj") || mime.contains("obj") -> loadObj(context, uri, fileName)
                 lower.endsWith(".glb") || mime.contains("gltf-binary") -> loadGlbInfo(context, uri, fileName)
                 lower.endsWith(".gltf") || mime.contains("gltf+json") -> loadGltfInfo(context, uri, fileName)
+                lower.endsWith(".fbx") -> ImportedExternalAsset(fileName, ExternalFileKind.FBX_MODEL, "File FBX dikenali. Konversi ke GLB/GLTF atau OBJ diperlukan sebelum dirender.")
+                lower.endsWith(".zip") || mime.contains("zip") -> inspectZip(context, uri, fileName)
                 mime.startsWith("image/") || lower.endsWith(".png") || lower.endsWith(".jpg") || lower.endsWith(".jpeg") || lower.endsWith(".webp") -> {
                     val (path, hex) = CharacterProfileCodec.saveAvatarAndSampleColor(context, uri).getOrThrow()
                     ImportedExternalAsset(
@@ -207,6 +211,29 @@ object ExternalAssetLoader {
             triangleCount = triCount,
             meshVertices = arr
         )
+    }
+
+    private fun inspectZip(context: Context, uri: Uri, fileName: String): ImportedExternalAsset {
+        val entries = ArrayList<String>()
+        context.contentResolver.openInputStream(uri)?.use { input ->
+            java.util.zip.ZipInputStream(input).use { zip ->
+                var entry = zip.nextEntry
+                while (entry != null && entries.size < 500) {
+                    if (!entry.isDirectory) entries.add(entry.name)
+                    entry = zip.nextEntry
+                }
+            }
+        } ?: error("Tidak dapat membuka arsip ZIP.")
+        val models = entries.filter { name ->
+            val n = name.lowercase()
+            n.endsWith(".obj") || n.endsWith(".glb") || n.endsWith(".gltf") ||
+                n.endsWith(".fbx") || n.endsWith(".stl") || n.endsWith(".dae") || n.endsWith(".3ds")
+        }
+        val detail = if (models.isEmpty()) "Tidak ditemukan file model 3D yang dikenal di dalam ZIP."
+            else "Model ditemukan: " + models.take(8).joinToString(", ") +
+                if (models.size > 8) " dan ${models.size - 8} lainnya." else "."
+        return ImportedExternalAsset(fileName, ExternalFileKind.ZIP_ARCHIVE,
+            "ZIP dikenali (${entries.size} file). $detail Ekstrak model lalu impor format yang didukung.")
     }
 
     private fun loadGlbInfo(context: Context, uri: Uri, fileName: String): ImportedExternalAsset {
