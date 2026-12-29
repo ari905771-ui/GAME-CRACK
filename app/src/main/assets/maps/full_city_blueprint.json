@@ -1,0 +1,1556 @@
+{
+  "v": 1,
+  "meta": {
+    "name": "City Fictor - Full City",
+    "description": "Blueprint kota penuh dengan blok bangunan, pepohonan dan lampu jalan. Jalan utama tetap disediakan oleh scene dasar game.",
+    "source": "Map - Streets of Crime: Car thief 3D",
+    "author": "Villanueva-Jonatan-32621 (Sketchfab)",
+    "license": "CC-BY-4.0",
+    "sourceUrl": "https://sketchfab.com/3d-models/map-streets-of-crime-car-thief-3d-2afcafcc677843ffbfb75bc6609425b0",
+    "note": "JSON ini adalah layout procedural terinspirasi dari kategori objek pada GLB; bukan konversi geometri GLB 1:1."
+  },
+  "config": {
+    "cityScale": 1.8,
+    "buildingHeightScale": 1.25,
+    "treeDensity": 1.1,
+    "trafficCount": 8,
+    "showBridge": true,
+    "mergeMode": "MEGA_CITY"
+  },
+  "districts": [
+    {
+      "id": "north",
+      "name": "Kota Utara",
+      "center": [
+        0,
+        -22
+      ]
+    },
+    {
+      "id": "south",
+      "name": "Kota Selatan",
+      "center": [
+        0,
+        22
+      ]
+    },
+    {
+      "id": "west",
+      "name": "Kota Barat",
+      "center": [
+        -23,
+        0
+      ]
+    },
+    {
+      "id": "east",
+      "name": "Kota Timur",
+      "center": [
+        25,
+        0
+      ]
+    }
+  ],
+  "roads": [
+    {
+      "id": "main_east_west",
+      "axis": "x",
+      "z": 0,
+      "width": 7,
+      "lanes": 2
+    },
+    {
+      "id": "main_north_south",
+      "axis": "z",
+      "x": 9.5,
+      "width": 6,
+      "lanes": 2
+    },
+    {
+      "id": "ring_north",
+      "axis": "x",
+      "z": -36,
+      "width": 4,
+      "lanes": 2
+    },
+    {
+      "id": "ring_south",
+      "axis": "x",
+      "z": 36,
+      "width": 4,
+      "lanes": 2
+    }
+  ],
+  "objects": [
+    {
+      "id": "city_bld_000",
+      "type": "HOUSE",
+      "name": "Blok Kota 1",
+      "x": -35.05,
+      "z": -29.96,
+      "yaw": 0,
+      "scale": 0.85,
+      "color": 4278244532
+    },
+    {
+      "id": "city_tree_001",
+      "type": "TREE",
+      "name": "Pohon Kota 1",
+      "x": -32.25,
+      "z": -27.76,
+      "yaw": 0,
+      "scale": 1,
+      "color": 4281255792
+    },
+    {
+      "id": "city_lamp_002",
+      "type": "LAMP",
+      "name": "Lampu Jalan 2",
+      "x": -37.55,
+      "z": -32.06,
+      "yaw": 0,
+      "scale": 1,
+      "color": 4294288931
+    },
+    {
+      "id": "city_bld_003",
+      "type": "STALL",
+      "name": "Blok Kota 4",
+      "x": -27,
+      "z": -28.68,
+      "yaw": 90,
+      "scale": 1.2,
+      "color": 4294288931
+    },
+    {
+      "id": "city_bld_004",
+      "type": "HOUSE",
+      "name": "Blok Kota 5",
+      "x": -18.95,
+      "z": -29.64,
+      "yaw": 180,
+      "scale": 1.1,
+      "color": 4282290160
+    },
+    {
+      "id": "city_tree_005",
+      "type": "TREE",
+      "name": "Pohon Kota 5",
+      "x": -16.15,
+      "z": -27.44,
+      "yaw": 0,
+      "scale": 1,
+      "color": 4281255792
+    },
+    {
+      "id": "city_bld_006",
+      "type": "TOWER",
+      "name": "Blok Kota 7",
+      "x": -13.35,
+      "z": -28.36,
+      "yaw": 270,
+      "scale": 1,
+      "color": 4281255792
+    },
+    {
+      "id": "city_lamp_007",
+      "type": "LAMP",
+      "name": "Lampu Jalan 7",
+      "x": -15.85,
+      "z": -30.46,
+      "yaw": 0,
+      "scale": 1,
+      "color": 4294288931
+    },
+    {
+      "id": "city_bld_008",
+      "type": "TOWER",
+      "name": "Blok Kota 9",
+      "x": -2.3,
+      "z": -29.32,
+      "yaw": 0,
+      "scale": 0.9,
+      "color": 4293609298
+    },
+    {
+      "id": "city_tree_009",
+      "type": "TREE",
+      "name": "Pohon Kota 9",
+      "x": 0.5,
+      "z": -27.12,
+      "yaw": 0,
+      "scale": 1,
+      "color": 4281255792
+    },
+    {
+      "id": "city_bld_010",
+      "type": "TOWER",
+      "name": "Blok Kota 11",
+      "x": 3.3,
+      "z": -28.04,
+      "yaw": 90,
+      "scale": 1.25,
+      "color": 4288440053
+    },
+    {
+      "id": "city_bld_011",
+      "type": "HOUSE",
+      "name": "Blok Kota 12",
+      "x": 16.35,
+      "z": -29,
+      "yaw": 180,
+      "scale": 1.15,
+      "color": 4278244532
+    },
+    {
+      "id": "city_tree_012",
+      "type": "TREE",
+      "name": "Pohon Kota 12",
+      "x": 19.15,
+      "z": -26.8,
+      "yaw": 0,
+      "scale": 1,
+      "color": 4281255792
+    },
+    {
+      "id": "city_lamp_013",
+      "type": "LAMP",
+      "name": "Lampu Jalan 13",
+      "x": 13.85,
+      "z": -31.1,
+      "yaw": 0,
+      "scale": 1,
+      "color": 4294288931
+    },
+    {
+      "id": "city_bld_014",
+      "type": "HOUSE",
+      "name": "Blok Kota 15",
+      "x": 21.95,
+      "z": -29.96,
+      "yaw": 270,
+      "scale": 1.05,
+      "color": 4294288931
+    },
+    {
+      "id": "city_bld_015",
+      "type": "HOUSE",
+      "name": "Blok Kota 16",
+      "x": 30,
+      "z": -28.68,
+      "yaw": 0,
+      "scale": 0.95,
+      "color": 4282290160
+    },
+    {
+      "id": "city_tree_016",
+      "type": "TREE",
+      "name": "Pohon Kota 16",
+      "x": 32.8,
+      "z": -26.48,
+      "yaw": 0,
+      "scale": 1,
+      "color": 4281255792
+    },
+    {
+      "id": "city_bld_017",
+      "type": "STALL",
+      "name": "Blok Kota 18",
+      "x": 38.05,
+      "z": -29.64,
+      "yaw": 90,
+      "scale": 0.85,
+      "color": 4281255792
+    },
+    {
+      "id": "city_lamp_018",
+      "type": "LAMP",
+      "name": "Lampu Jalan 18",
+      "x": 35.55,
+      "z": -31.74,
+      "yaw": 0,
+      "scale": 1,
+      "color": 4294288931
+    },
+    {
+      "id": "city_bld_019",
+      "type": "HOUSE",
+      "name": "Blok Kota 20",
+      "x": -32.95,
+      "z": -21.36,
+      "yaw": 90,
+      "scale": 1,
+      "color": 4282290160
+    },
+    {
+      "id": "city_bld_020",
+      "type": "HOUSE",
+      "name": "Blok Kota 21",
+      "x": -27.35,
+      "z": -22.32,
+      "yaw": 180,
+      "scale": 0.9,
+      "color": 4281255792
+    },
+    {
+      "id": "city_tree_021",
+      "type": "TREE",
+      "name": "Pohon Kota 21",
+      "x": -24.55,
+      "z": -20.12,
+      "yaw": 0,
+      "scale": 1,
+      "color": 4281255792
+    },
+    {
+      "id": "city_bld_022",
+      "type": "STALL",
+      "name": "Blok Kota 23",
+      "x": -19.3,
+      "z": -21.04,
+      "yaw": 270,
+      "scale": 1.25,
+      "color": 4293609298
+    },
+    {
+      "id": "city_lamp_023",
+      "type": "LAMP",
+      "name": "Lampu Jalan 23",
+      "x": -21.8,
+      "z": -23.14,
+      "yaw": 0,
+      "scale": 1,
+      "color": 4294288931
+    },
+    {
+      "id": "city_bld_024",
+      "type": "HOUSE",
+      "name": "Blok Kota 25",
+      "x": -13.7,
+      "z": -22,
+      "yaw": 0,
+      "scale": 1.15,
+      "color": 4288440053
+    },
+    {
+      "id": "city_tree_025",
+      "type": "TREE",
+      "name": "Pohon Kota 25",
+      "x": -10.9,
+      "z": -19.8,
+      "yaw": 0,
+      "scale": 1,
+      "color": 4281255792
+    },
+    {
+      "id": "city_bld_026",
+      "type": "TOWER",
+      "name": "Blok Kota 27",
+      "x": -2.65,
+      "z": -22.96,
+      "yaw": 90,
+      "scale": 1.05,
+      "color": 4278244532
+    },
+    {
+      "id": "city_bld_027",
+      "type": "TOWER",
+      "name": "Blok Kota 28",
+      "x": 2.95,
+      "z": -21.68,
+      "yaw": 180,
+      "scale": 0.95,
+      "color": 4294288931
+    },
+    {
+      "id": "city_tree_028",
+      "type": "TREE",
+      "name": "Pohon Kota 28",
+      "x": 5.75,
+      "z": -19.48,
+      "yaw": 0,
+      "scale": 1,
+      "color": 4281255792
+    },
+    {
+      "id": "city_lamp_029",
+      "type": "LAMP",
+      "name": "Lampu Jalan 29",
+      "x": 0.45,
+      "z": -23.78,
+      "yaw": 0,
+      "scale": 1,
+      "color": 4294288931
+    },
+    {
+      "id": "city_bld_030",
+      "type": "TOWER",
+      "name": "Blok Kota 31",
+      "x": 16,
+      "z": -22.64,
+      "yaw": 270,
+      "scale": 0.85,
+      "color": 4282290160
+    },
+    {
+      "id": "city_bld_031",
+      "type": "HOUSE",
+      "name": "Blok Kota 32",
+      "x": 24.05,
+      "z": -21.36,
+      "yaw": 0,
+      "scale": 1.2,
+      "color": 4281255792
+    },
+    {
+      "id": "city_tree_032",
+      "type": "TREE",
+      "name": "Pohon Kota 32",
+      "x": 26.85,
+      "z": -19.16,
+      "yaw": 0,
+      "scale": 1,
+      "color": 4281255792
+    },
+    {
+      "id": "city_bld_033",
+      "type": "HOUSE",
+      "name": "Blok Kota 34",
+      "x": 29.65,
+      "z": -22.32,
+      "yaw": 90,
+      "scale": 1.1,
+      "color": 4293609298
+    },
+    {
+      "id": "city_lamp_034",
+      "type": "LAMP",
+      "name": "Lampu Jalan 34",
+      "x": 27.15,
+      "z": -24.42,
+      "yaw": 0,
+      "scale": 1,
+      "color": 4294288931
+    },
+    {
+      "id": "city_bld_035",
+      "type": "HOUSE",
+      "name": "Blok Kota 36",
+      "x": 37.7,
+      "z": -21.04,
+      "yaw": 180,
+      "scale": 1,
+      "color": 4288440053
+    },
+    {
+      "id": "city_tree_036",
+      "type": "TREE",
+      "name": "Pohon Kota 36",
+      "x": 40.5,
+      "z": -18.84,
+      "yaw": 0,
+      "scale": 1,
+      "color": 4281255792
+    },
+    {
+      "id": "city_bld_037",
+      "type": "HOUSE",
+      "name": "Blok Kota 38",
+      "x": -33.3,
+      "z": -15,
+      "yaw": 180,
+      "scale": 1.15,
+      "color": 4293609298
+    },
+    {
+      "id": "city_tree_038",
+      "type": "TREE",
+      "name": "Pohon Kota 38",
+      "x": -30.5,
+      "z": -12.8,
+      "yaw": 0,
+      "scale": 1,
+      "color": 4281255792
+    },
+    {
+      "id": "city_bld_039",
+      "type": "HOUSE",
+      "name": "Blok Kota 40",
+      "x": -27.7,
+      "z": -15.96,
+      "yaw": 270,
+      "scale": 1.05,
+      "color": 4288440053
+    },
+    {
+      "id": "city_lamp_040",
+      "type": "LAMP",
+      "name": "Lampu Jalan 40",
+      "x": -30.2,
+      "z": -18.06,
+      "yaw": 0,
+      "scale": 1,
+      "color": 4294288931
+    },
+    {
+      "id": "city_bld_041",
+      "type": "HOUSE",
+      "name": "Blok Kota 42",
+      "x": -19.65,
+      "z": -14.68,
+      "yaw": 0,
+      "scale": 0.95,
+      "color": 4278244532
+    },
+    {
+      "id": "city_tree_042",
+      "type": "TREE",
+      "name": "Pohon Kota 42",
+      "x": -16.85,
+      "z": -12.48,
+      "yaw": 0,
+      "scale": 1,
+      "color": 4281255792
+    },
+    {
+      "id": "city_bld_043",
+      "type": "STALL",
+      "name": "Blok Kota 44",
+      "x": -14.05,
+      "z": -15.64,
+      "yaw": 90,
+      "scale": 0.85,
+      "color": 4294288931
+    },
+    {
+      "id": "city_bld_044",
+      "type": "HOUSE",
+      "name": "Blok Kota 45",
+      "x": -3,
+      "z": -14.36,
+      "yaw": 180,
+      "scale": 1.2,
+      "color": 4282290160
+    },
+    {
+      "id": "city_tree_045",
+      "type": "TREE",
+      "name": "Pohon Kota 45",
+      "x": -0.2,
+      "z": -12.16,
+      "yaw": 0,
+      "scale": 1,
+      "color": 4281255792
+    },
+    {
+      "id": "city_lamp_046",
+      "type": "LAMP",
+      "name": "Lampu Jalan 46",
+      "x": -5.5,
+      "z": -16.46,
+      "yaw": 0,
+      "scale": 1,
+      "color": 4294288931
+    },
+    {
+      "id": "city_bld_047",
+      "type": "TOWER",
+      "name": "Blok Kota 48",
+      "x": 5.05,
+      "z": -15.32,
+      "yaw": 270,
+      "scale": 1.1,
+      "color": 4281255792
+    },
+    {
+      "id": "city_bld_048",
+      "type": "TOWER",
+      "name": "Blok Kota 49",
+      "x": 15.65,
+      "z": -14.04,
+      "yaw": 0,
+      "scale": 1,
+      "color": 4293609298
+    },
+    {
+      "id": "city_tree_049",
+      "type": "TREE",
+      "name": "Pohon Kota 49",
+      "x": 18.45,
+      "z": -11.84,
+      "yaw": 0,
+      "scale": 1,
+      "color": 4281255792
+    },
+    {
+      "id": "city_bld_050",
+      "type": "TOWER",
+      "name": "Blok Kota 51",
+      "x": 23.7,
+      "z": -15,
+      "yaw": 90,
+      "scale": 0.9,
+      "color": 4288440053
+    },
+    {
+      "id": "city_lamp_051",
+      "type": "LAMP",
+      "name": "Lampu Jalan 51",
+      "x": 21.2,
+      "z": -17.1,
+      "yaw": 0,
+      "scale": 1,
+      "color": 4294288931
+    },
+    {
+      "id": "city_bld_052",
+      "type": "HOUSE",
+      "name": "Blok Kota 53",
+      "x": 29.3,
+      "z": -15.96,
+      "yaw": 180,
+      "scale": 1.25,
+      "color": 4278244532
+    },
+    {
+      "id": "city_tree_053",
+      "type": "TREE",
+      "name": "Pohon Kota 53",
+      "x": 32.1,
+      "z": -13.76,
+      "yaw": 0,
+      "scale": 1,
+      "color": 4281255792
+    },
+    {
+      "id": "city_bld_054",
+      "type": "HOUSE",
+      "name": "Blok Kota 55",
+      "x": 37.35,
+      "z": -14.68,
+      "yaw": 270,
+      "scale": 1.15,
+      "color": 4294288931
+    },
+    {
+      "id": "city_bld_055",
+      "type": "TOWER",
+      "name": "Blok Kota 56",
+      "x": -33.65,
+      "z": -8.64,
+      "yaw": 270,
+      "scale": 0.85,
+      "color": 4278244532
+    },
+    {
+      "id": "city_lamp_056",
+      "type": "LAMP",
+      "name": "Lampu Jalan 56",
+      "x": -36.15,
+      "z": -10.74,
+      "yaw": 0,
+      "scale": 1,
+      "color": 4294288931
+    },
+    {
+      "id": "city_bld_057",
+      "type": "HOUSE",
+      "name": "Blok Kota 58",
+      "x": -28.05,
+      "z": -7.36,
+      "yaw": 0,
+      "scale": 1.2,
+      "color": 4294288931
+    },
+    {
+      "id": "city_tree_058",
+      "type": "TREE",
+      "name": "Pohon Kota 58",
+      "x": -25.25,
+      "z": -5.16,
+      "yaw": 0,
+      "scale": 1,
+      "color": 4281255792
+    },
+    {
+      "id": "city_bld_059",
+      "type": "HOUSE",
+      "name": "Blok Kota 60",
+      "x": -20,
+      "z": -8.32,
+      "yaw": 90,
+      "scale": 1.1,
+      "color": 4282290160
+    },
+    {
+      "id": "city_bld_060",
+      "type": "HOUSE",
+      "name": "Blok Kota 61",
+      "x": -11.95,
+      "z": -7.04,
+      "yaw": 180,
+      "scale": 1,
+      "color": 4281255792
+    },
+    {
+      "id": "city_tree_061",
+      "type": "TREE",
+      "name": "Pohon Kota 61",
+      "x": -9.15,
+      "z": -4.84,
+      "yaw": 0,
+      "scale": 1,
+      "color": 4281255792
+    },
+    {
+      "id": "city_lamp_062",
+      "type": "LAMP",
+      "name": "Lampu Jalan 62",
+      "x": -14.45,
+      "z": -9.14,
+      "yaw": 0,
+      "scale": 1,
+      "color": 4294288931
+    },
+    {
+      "id": "city_bld_063",
+      "type": "STALL",
+      "name": "Blok Kota 64",
+      "x": -3.35,
+      "z": -8,
+      "yaw": 270,
+      "scale": 0.9,
+      "color": 4293609298
+    },
+    {
+      "id": "city_bld_064",
+      "type": "HOUSE",
+      "name": "Blok Kota 65",
+      "x": 4.7,
+      "z": -8.96,
+      "yaw": 0,
+      "scale": 1.25,
+      "color": 4288440053
+    },
+    {
+      "id": "city_tree_065",
+      "type": "TREE",
+      "name": "Pohon Kota 65",
+      "x": 7.5,
+      "z": -6.76,
+      "yaw": 0,
+      "scale": 1,
+      "color": 4281255792
+    },
+    {
+      "id": "city_bld_066",
+      "type": "TOWER",
+      "name": "Blok Kota 67",
+      "x": 15.3,
+      "z": -7.68,
+      "yaw": 90,
+      "scale": 1.15,
+      "color": 4278244532
+    },
+    {
+      "id": "city_lamp_067",
+      "type": "LAMP",
+      "name": "Lampu Jalan 67",
+      "x": 12.8,
+      "z": -9.78,
+      "yaw": 0,
+      "scale": 1,
+      "color": 4294288931
+    },
+    {
+      "id": "city_bld_068",
+      "type": "TOWER",
+      "name": "Blok Kota 69",
+      "x": 23.35,
+      "z": -8.64,
+      "yaw": 180,
+      "scale": 1.05,
+      "color": 4294288931
+    },
+    {
+      "id": "city_tree_069",
+      "type": "TREE",
+      "name": "Pohon Kota 69",
+      "x": 26.15,
+      "z": -6.44,
+      "yaw": 0,
+      "scale": 1,
+      "color": 4281255792
+    },
+    {
+      "id": "city_bld_070",
+      "type": "TOWER",
+      "name": "Blok Kota 71",
+      "x": 28.95,
+      "z": -7.36,
+      "yaw": 270,
+      "scale": 0.95,
+      "color": 4282290160
+    },
+    {
+      "id": "city_bld_071",
+      "type": "HOUSE",
+      "name": "Blok Kota 72",
+      "x": 37,
+      "z": -8.32,
+      "yaw": 0,
+      "scale": 0.85,
+      "color": 4281255792
+    },
+    {
+      "id": "city_tree_072",
+      "type": "TREE",
+      "name": "Pohon Kota 72",
+      "x": 39.8,
+      "z": -6.12,
+      "yaw": 0,
+      "scale": 1,
+      "color": 4281255792
+    },
+    {
+      "id": "city_lamp_073",
+      "type": "LAMP",
+      "name": "Lampu Jalan 73",
+      "x": 34.5,
+      "z": -10.42,
+      "yaw": 0,
+      "scale": 1,
+      "color": 4294288931
+    },
+    {
+      "id": "city_bld_074",
+      "type": "TOWER",
+      "name": "Blok Kota 75",
+      "x": -34,
+      "z": 8.96,
+      "yaw": 0,
+      "scale": 1,
+      "color": 4282290160
+    },
+    {
+      "id": "city_tree_075",
+      "type": "TREE",
+      "name": "Pohon Kota 75",
+      "x": -31.2,
+      "z": 11.16,
+      "yaw": 0,
+      "scale": 1,
+      "color": 4281255792
+    },
+    {
+      "id": "city_bld_076",
+      "type": "TOWER",
+      "name": "Blok Kota 77",
+      "x": -25.95,
+      "z": 8,
+      "yaw": 90,
+      "scale": 0.9,
+      "color": 4281255792
+    },
+    {
+      "id": "city_bld_077",
+      "type": "HOUSE",
+      "name": "Blok Kota 78",
+      "x": -20.35,
+      "z": 7.04,
+      "yaw": 180,
+      "scale": 1.25,
+      "color": 4293609298
+    },
+    {
+      "id": "city_tree_078",
+      "type": "TREE",
+      "name": "Pohon Kota 78",
+      "x": -17.55,
+      "z": 9.24,
+      "yaw": 0,
+      "scale": 1,
+      "color": 4281255792
+    },
+    {
+      "id": "city_lamp_079",
+      "type": "LAMP",
+      "name": "Lampu Jalan 79",
+      "x": -22.85,
+      "z": 4.94,
+      "yaw": 0,
+      "scale": 1,
+      "color": 4294288931
+    },
+    {
+      "id": "city_bld_080",
+      "type": "HOUSE",
+      "name": "Blok Kota 81",
+      "x": -12.3,
+      "z": 8.32,
+      "yaw": 270,
+      "scale": 1.15,
+      "color": 4288440053
+    },
+    {
+      "id": "city_bld_081",
+      "type": "HOUSE",
+      "name": "Blok Kota 82",
+      "x": -3.7,
+      "z": 7.36,
+      "yaw": 0,
+      "scale": 1.05,
+      "color": 4278244532
+    },
+    {
+      "id": "city_tree_082",
+      "type": "TREE",
+      "name": "Pohon Kota 82",
+      "x": -0.9,
+      "z": 9.56,
+      "yaw": 0,
+      "scale": 1,
+      "color": 4281255792
+    },
+    {
+      "id": "city_bld_083",
+      "type": "STALL",
+      "name": "Blok Kota 84",
+      "x": 4.35,
+      "z": 8.64,
+      "yaw": 90,
+      "scale": 0.95,
+      "color": 4294288931
+    },
+    {
+      "id": "city_lamp_084",
+      "type": "LAMP",
+      "name": "Lampu Jalan 84",
+      "x": 1.85,
+      "z": 6.54,
+      "yaw": 0,
+      "scale": 1,
+      "color": 4294288931
+    },
+    {
+      "id": "city_bld_085",
+      "type": "HOUSE",
+      "name": "Blok Kota 86",
+      "x": 14.95,
+      "z": 7.68,
+      "yaw": 180,
+      "scale": 0.85,
+      "color": 4282290160
+    },
+    {
+      "id": "city_tree_086",
+      "type": "TREE",
+      "name": "Pohon Kota 86",
+      "x": 17.75,
+      "z": 9.88,
+      "yaw": 0,
+      "scale": 1,
+      "color": 4281255792
+    },
+    {
+      "id": "city_bld_087",
+      "type": "TOWER",
+      "name": "Blok Kota 88",
+      "x": 23,
+      "z": 8.96,
+      "yaw": 270,
+      "scale": 1.2,
+      "color": 4281255792
+    },
+    {
+      "id": "city_bld_088",
+      "type": "TOWER",
+      "name": "Blok Kota 89",
+      "x": 31.05,
+      "z": 8,
+      "yaw": 0,
+      "scale": 1.1,
+      "color": 4293609298
+    },
+    {
+      "id": "city_tree_089",
+      "type": "TREE",
+      "name": "Pohon Kota 89",
+      "x": 33.85,
+      "z": 10.2,
+      "yaw": 0,
+      "scale": 1,
+      "color": 4281255792
+    },
+    {
+      "id": "city_lamp_090",
+      "type": "LAMP",
+      "name": "Lampu Jalan 90",
+      "x": 28.55,
+      "z": 5.9,
+      "yaw": 0,
+      "scale": 1,
+      "color": 4294288931
+    },
+    {
+      "id": "city_bld_091",
+      "type": "TOWER",
+      "name": "Blok Kota 92",
+      "x": 36.65,
+      "z": 7.04,
+      "yaw": 90,
+      "scale": 1,
+      "color": 4288440053
+    },
+    {
+      "id": "city_bld_092",
+      "type": "TOWER",
+      "name": "Blok Kota 93",
+      "x": -34.35,
+      "z": 15.32,
+      "yaw": 90,
+      "scale": 1.15,
+      "color": 4293609298
+    },
+    {
+      "id": "city_bld_093",
+      "type": "TOWER",
+      "name": "Blok Kota 94",
+      "x": -26.3,
+      "z": 14.36,
+      "yaw": 180,
+      "scale": 1.05,
+      "color": 4288440053
+    },
+    {
+      "id": "city_tree_094",
+      "type": "TREE",
+      "name": "Pohon Kota 94",
+      "x": -23.5,
+      "z": 16.56,
+      "yaw": 0,
+      "scale": 1,
+      "color": 4281255792
+    },
+    {
+      "id": "city_lamp_095",
+      "type": "LAMP",
+      "name": "Lampu Jalan 95",
+      "x": -28.8,
+      "z": 12.26,
+      "yaw": 0,
+      "scale": 1,
+      "color": 4294288931
+    },
+    {
+      "id": "city_bld_096",
+      "type": "TOWER",
+      "name": "Blok Kota 97",
+      "x": -20.7,
+      "z": 15.64,
+      "yaw": 270,
+      "scale": 0.95,
+      "color": 4278244532
+    },
+    {
+      "id": "city_bld_097",
+      "type": "HOUSE",
+      "name": "Blok Kota 98",
+      "x": -12.65,
+      "z": 14.68,
+      "yaw": 0,
+      "scale": 0.85,
+      "color": 4294288931
+    },
+    {
+      "id": "city_tree_098",
+      "type": "TREE",
+      "name": "Pohon Kota 98",
+      "x": -9.85,
+      "z": 16.88,
+      "yaw": 0,
+      "scale": 1,
+      "color": 4281255792
+    },
+    {
+      "id": "city_bld_099",
+      "type": "HOUSE",
+      "name": "Blok Kota 100",
+      "x": -4.05,
+      "z": 15.96,
+      "yaw": 90,
+      "scale": 1.2,
+      "color": 4282290160
+    },
+    {
+      "id": "city_lamp_100",
+      "type": "LAMP",
+      "name": "Lampu Jalan 100",
+      "x": -6.55,
+      "z": 13.86,
+      "yaw": 0,
+      "scale": 1,
+      "color": 4294288931
+    },
+    {
+      "id": "city_bld_101",
+      "type": "HOUSE",
+      "name": "Blok Kota 102",
+      "x": 4,
+      "z": 15,
+      "yaw": 180,
+      "scale": 1.1,
+      "color": 4281255792
+    },
+    {
+      "id": "city_tree_102",
+      "type": "TREE",
+      "name": "Pohon Kota 102",
+      "x": 6.8,
+      "z": 17.2,
+      "yaw": 0,
+      "scale": 1,
+      "color": 4281255792
+    },
+    {
+      "id": "city_bld_103",
+      "type": "STALL",
+      "name": "Blok Kota 104",
+      "x": 17.05,
+      "z": 14.04,
+      "yaw": 270,
+      "scale": 1,
+      "color": 4293609298
+    },
+    {
+      "id": "city_bld_104",
+      "type": "HOUSE",
+      "name": "Blok Kota 105",
+      "x": 22.65,
+      "z": 15.32,
+      "yaw": 0,
+      "scale": 0.9,
+      "color": 4288440053
+    },
+    {
+      "id": "city_tree_105",
+      "type": "TREE",
+      "name": "Pohon Kota 105",
+      "x": 25.45,
+      "z": 17.52,
+      "yaw": 0,
+      "scale": 1,
+      "color": 4281255792
+    },
+    {
+      "id": "city_lamp_106",
+      "type": "LAMP",
+      "name": "Lampu Jalan 106",
+      "x": 20.15,
+      "z": 13.22,
+      "yaw": 0,
+      "scale": 1,
+      "color": 4294288931
+    },
+    {
+      "id": "city_bld_107",
+      "type": "TOWER",
+      "name": "Blok Kota 108",
+      "x": 30.7,
+      "z": 14.36,
+      "yaw": 90,
+      "scale": 1.25,
+      "color": 4278244532
+    },
+    {
+      "id": "city_bld_108",
+      "type": "TOWER",
+      "name": "Blok Kota 109",
+      "x": 36.3,
+      "z": 15.64,
+      "yaw": 180,
+      "scale": 1.15,
+      "color": 4294288931
+    },
+    {
+      "id": "city_tree_109",
+      "type": "TREE",
+      "name": "Pohon Kota 109",
+      "x": 39.1,
+      "z": 17.84,
+      "yaw": 0,
+      "scale": 1,
+      "color": 4281255792
+    },
+    {
+      "id": "city_bld_110",
+      "type": "HOUSE",
+      "name": "Blok Kota 111",
+      "x": -34.7,
+      "z": 21.68,
+      "yaw": 180,
+      "scale": 0.85,
+      "color": 4278244532
+    },
+    {
+      "id": "city_tree_111",
+      "type": "TREE",
+      "name": "Pohon Kota 111",
+      "x": -31.9,
+      "z": 23.88,
+      "yaw": 0,
+      "scale": 1,
+      "color": 4281255792
+    },
+    {
+      "id": "city_lamp_112",
+      "type": "LAMP",
+      "name": "Lampu Jalan 112",
+      "x": -37.2,
+      "z": 19.58,
+      "yaw": 0,
+      "scale": 1,
+      "color": 4294288931
+    },
+    {
+      "id": "city_bld_113",
+      "type": "TOWER",
+      "name": "Blok Kota 114",
+      "x": -26.65,
+      "z": 22.96,
+      "yaw": 270,
+      "scale": 1.2,
+      "color": 4294288931
+    },
+    {
+      "id": "city_bld_114",
+      "type": "TOWER",
+      "name": "Blok Kota 115",
+      "x": -21.05,
+      "z": 22,
+      "yaw": 0,
+      "scale": 1.1,
+      "color": 4282290160
+    },
+    {
+      "id": "city_tree_115",
+      "type": "TREE",
+      "name": "Pohon Kota 115",
+      "x": -18.25,
+      "z": 24.2,
+      "yaw": 0,
+      "scale": 1,
+      "color": 4281255792
+    },
+    {
+      "id": "city_bld_116",
+      "type": "TOWER",
+      "name": "Blok Kota 117",
+      "x": -13,
+      "z": 21.04,
+      "yaw": 90,
+      "scale": 1,
+      "color": 4281255792
+    },
+    {
+      "id": "city_lamp_117",
+      "type": "LAMP",
+      "name": "Lampu Jalan 117",
+      "x": -15.5,
+      "z": 18.94,
+      "yaw": 0,
+      "scale": 1,
+      "color": 4294288931
+    },
+    {
+      "id": "city_bld_118",
+      "type": "HOUSE",
+      "name": "Blok Kota 119",
+      "x": -1.95,
+      "z": 22.32,
+      "yaw": 180,
+      "scale": 0.9,
+      "color": 4293609298
+    },
+    {
+      "id": "city_tree_119",
+      "type": "TREE",
+      "name": "Pohon Kota 119",
+      "x": 0.85,
+      "z": 24.52,
+      "yaw": 0,
+      "scale": 1,
+      "color": 4281255792
+    },
+    {
+      "id": "city_bld_120",
+      "type": "HOUSE",
+      "name": "Blok Kota 121",
+      "x": 3.65,
+      "z": 21.36,
+      "yaw": 270,
+      "scale": 1.25,
+      "color": 4288440053
+    },
+    {
+      "id": "city_bld_121",
+      "type": "HOUSE",
+      "name": "Blok Kota 122",
+      "x": 16.7,
+      "z": 22.64,
+      "yaw": 0,
+      "scale": 1.15,
+      "color": 4278244532
+    },
+    {
+      "id": "city_tree_122",
+      "type": "TREE",
+      "name": "Pohon Kota 122",
+      "x": 19.5,
+      "z": 24.84,
+      "yaw": 0,
+      "scale": 1,
+      "color": 4281255792
+    },
+    {
+      "id": "city_lamp_123",
+      "type": "LAMP",
+      "name": "Lampu Jalan 123",
+      "x": 14.2,
+      "z": 20.54,
+      "yaw": 0,
+      "scale": 1,
+      "color": 4294288931
+    },
+    {
+      "id": "city_bld_124",
+      "type": "STALL",
+      "name": "Blok Kota 125",
+      "x": 22.3,
+      "z": 21.68,
+      "yaw": 90,
+      "scale": 1.05,
+      "color": 4294288931
+    },
+    {
+      "id": "city_bld_125",
+      "type": "HOUSE",
+      "name": "Blok Kota 126",
+      "x": 30.35,
+      "z": 22.96,
+      "yaw": 180,
+      "scale": 0.95,
+      "color": 4282290160
+    },
+    {
+      "id": "city_tree_126",
+      "type": "TREE",
+      "name": "Pohon Kota 126",
+      "x": 33.15,
+      "z": 25.16,
+      "yaw": 0,
+      "scale": 1,
+      "color": 4281255792
+    },
+    {
+      "id": "city_bld_127",
+      "type": "TOWER",
+      "name": "Blok Kota 128",
+      "x": 35.95,
+      "z": 22,
+      "yaw": 270,
+      "scale": 0.85,
+      "color": 4281255792
+    },
+    {
+      "id": "city_lamp_128",
+      "type": "LAMP",
+      "name": "Lampu Jalan 128",
+      "x": 33.45,
+      "z": 19.9,
+      "yaw": 0,
+      "scale": 1,
+      "color": 4294288931
+    },
+    {
+      "id": "city_bld_129",
+      "type": "STALL",
+      "name": "Blok Kota 130",
+      "x": -35.05,
+      "z": 28.04,
+      "yaw": 270,
+      "scale": 1,
+      "color": 4282290160
+    },
+    {
+      "id": "city_bld_130",
+      "type": "HOUSE",
+      "name": "Blok Kota 131",
+      "x": -27,
+      "z": 29.32,
+      "yaw": 0,
+      "scale": 0.9,
+      "color": 4281255792
+    },
+    {
+      "id": "city_tree_131",
+      "type": "TREE",
+      "name": "Pohon Kota 131",
+      "x": -24.2,
+      "z": 31.52,
+      "yaw": 0,
+      "scale": 1,
+      "color": 4281255792
+    },
+    {
+      "id": "city_bld_132",
+      "type": "TOWER",
+      "name": "Blok Kota 133",
+      "x": -18.95,
+      "z": 28.36,
+      "yaw": 90,
+      "scale": 1.25,
+      "color": 4293609298
+    },
+    {
+      "id": "city_lamp_133",
+      "type": "LAMP",
+      "name": "Lampu Jalan 133",
+      "x": -21.45,
+      "z": 26.26,
+      "yaw": 0,
+      "scale": 1,
+      "color": 4294288931
+    },
+    {
+      "id": "city_bld_134",
+      "type": "TOWER",
+      "name": "Blok Kota 135",
+      "x": -13.35,
+      "z": 29.64,
+      "yaw": 180,
+      "scale": 1.15,
+      "color": 4288440053
+    },
+    {
+      "id": "city_tree_135",
+      "type": "TREE",
+      "name": "Pohon Kota 135",
+      "x": -10.55,
+      "z": 31.84,
+      "yaw": 0,
+      "scale": 1,
+      "color": 4281255792
+    },
+    {
+      "id": "city_bld_136",
+      "type": "TOWER",
+      "name": "Blok Kota 137",
+      "x": -2.3,
+      "z": 28.68,
+      "yaw": 270,
+      "scale": 1.05,
+      "color": 4278244532
+    },
+    {
+      "id": "city_bld_137",
+      "type": "HOUSE",
+      "name": "Blok Kota 138",
+      "x": 3.3,
+      "z": 29.96,
+      "yaw": 0,
+      "scale": 0.95,
+      "color": 4294288931
+    },
+    {
+      "id": "city_tree_138",
+      "type": "TREE",
+      "name": "Pohon Kota 138",
+      "x": 6.1,
+      "z": 32.16,
+      "yaw": 0,
+      "scale": 1,
+      "color": 4281255792
+    },
+    {
+      "id": "city_lamp_139",
+      "type": "LAMP",
+      "name": "Lampu Jalan 139",
+      "x": 0.8,
+      "z": 27.86,
+      "yaw": 0,
+      "scale": 1,
+      "color": 4294288931
+    },
+    {
+      "id": "city_bld_140",
+      "type": "HOUSE",
+      "name": "Blok Kota 141",
+      "x": 16.35,
+      "z": 29,
+      "yaw": 90,
+      "scale": 0.85,
+      "color": 4282290160
+    },
+    {
+      "id": "city_bld_141",
+      "type": "HOUSE",
+      "name": "Blok Kota 142",
+      "x": 21.95,
+      "z": 28.04,
+      "yaw": 180,
+      "scale": 1.2,
+      "color": 4281255792
+    },
+    {
+      "id": "city_tree_142",
+      "type": "TREE",
+      "name": "Pohon Kota 142",
+      "x": 24.75,
+      "z": 30.24,
+      "yaw": 0,
+      "scale": 1,
+      "color": 4281255792
+    },
+    {
+      "id": "city_bld_143",
+      "type": "STALL",
+      "name": "Blok Kota 144",
+      "x": 30,
+      "z": 29.32,
+      "yaw": 270,
+      "scale": 1.1,
+      "color": 4293609298
+    },
+    {
+      "id": "city_lamp_144",
+      "type": "LAMP",
+      "name": "Lampu Jalan 144",
+      "x": 27.5,
+      "z": 27.22,
+      "yaw": 0,
+      "scale": 1,
+      "color": 4294288931
+    },
+    {
+      "id": "city_bld_145",
+      "type": "HOUSE",
+      "name": "Blok Kota 146",
+      "x": 38.05,
+      "z": 28.36,
+      "yaw": 0,
+      "scale": 1,
+      "color": 4288440053
+    },
+    {
+      "id": "city_tree_146",
+      "type": "TREE",
+      "name": "Pohon Kota 146",
+      "x": 40.85,
+      "z": 30.56,
+      "yaw": 0,
+      "scale": 1,
+      "color": 4281255792
+    }
+  ]
+}
