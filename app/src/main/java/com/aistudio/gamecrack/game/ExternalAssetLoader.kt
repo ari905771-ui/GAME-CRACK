@@ -18,7 +18,6 @@ enum class ExternalFileKind(val label: String) {
     GLB_MODEL("Model 3D (.GLB)"),
     GLTF_MODEL("Model 3D (.GLTF)"),
     FBX_MODEL("Model 3D (.FBX)"),
-    FBX_MODEL("Model 3D (.FBX)"),
     ZIP_ARCHIVE("Arsip ZIP / Paket Model 3D"),
     TEXTURE_IMAGE("Tekstur Gambar"),
     CITY_JSON("Blueprint Kota (.JSON)"),
