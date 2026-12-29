@@ -1,0 +1,1483 @@
+{
+  "v": 1,
+  "config": {
+    "cityScale": 1.55,
+    "buildingHeightScale": 1.45,
+    "treeDensity": 1.15,
+    "trafficCount": 8,
+    "showBridge": true,
+    "mergeMode": "MEGA_CITY"
+  },
+  "objects": [
+    {
+      "id": "city_auto_001",
+      "type": "HOUSE",
+      "name": "house 1",
+      "x": -32,
+      "z": -30,
+      "yaw": 0,
+      "scale": 0.82,
+      "color": "0xFF00D4B4"
+    },
+    {
+      "id": "city_auto_002",
+      "type": "BENCH",
+      "name": "bench 2",
+      "x": -24,
+      "z": -30,
+      "yaw": 90,
+      "scale": 0.9,
+      "color": "0xFFF5A623"
+    },
+    {
+      "id": "city_auto_003",
+      "type": "CRYSTAL",
+      "name": "crystal 3",
+      "x": -16,
+      "z": -30,
+      "yaw": 180,
+      "scale": 0.96,
+      "color": "0xFF3E8FF0"
+    },
+    {
+      "id": "city_auto_004",
+      "type": "STALL",
+      "name": "stall 4",
+      "x": -8,
+      "z": -30,
+      "yaw": 270,
+      "scale": 1.02,
+      "color": "0xFF2EC770"
+    },
+    {
+      "id": "city_auto_005",
+      "type": "FOUNTAIN",
+      "name": "fountain 5",
+      "x": 16,
+      "z": -30,
+      "yaw": 0,
+      "scale": 1.08,
+      "color": "0xFFEB4752"
+    },
+    {
+      "id": "city_auto_006",
+      "type": "LAMP",
+      "name": "lamp 6",
+      "x": 24,
+      "z": -30,
+      "yaw": 90,
+      "scale": 0.82,
+      "color": "0xFF9C66F5"
+    },
+    {
+      "id": "city_auto_007",
+      "type": "COMBO_BLOCK",
+      "name": "combo block 7",
+      "x": 32,
+      "z": -30,
+      "yaw": 180,
+      "scale": 0.9,
+      "color": "0xFF00D4B4"
+    },
+    {
+      "id": "city_auto_008",
+      "type": "LAMP",
+      "name": "lamp 8",
+      "x": -32,
+      "z": -27,
+      "yaw": 90,
+      "scale": 0.9,
+      "color": "0xFFF5A623"
+    },
+    {
+      "id": "city_auto_009",
+      "type": "COMBO_BLOCK",
+      "name": "combo block 9",
+      "x": -24,
+      "z": -27,
+      "yaw": 180,
+      "scale": 0.96,
+      "color": "0xFF3E8FF0"
+    },
+    {
+      "id": "city_auto_010",
+      "type": "TREE",
+      "name": "tree 10",
+      "x": -16,
+      "z": -27,
+      "yaw": 270,
+      "scale": 1.02,
+      "color": "0xFF2EC770"
+    },
+    {
+      "id": "city_auto_011",
+      "type": "COMBO_GARDEN",
+      "name": "combo garden 11",
+      "x": -8,
+      "z": -27,
+      "yaw": 0,
+      "scale": 1.08,
+      "color": "0xFFEB4752"
+    },
+    {
+      "id": "city_auto_012",
+      "type": "TOWER",
+      "name": "tower 12",
+      "x": 16,
+      "z": -27,
+      "yaw": 90,
+      "scale": 0.82,
+      "color": "0xFF9C66F5"
+    },
+    {
+      "id": "city_auto_013",
+      "type": "COMBO_PLAZA",
+      "name": "combo plaza 13",
+      "x": 24,
+      "z": -27,
+      "yaw": 180,
+      "scale": 0.9,
+      "color": "0xFF00D4B4"
+    },
+    {
+      "id": "city_auto_014",
+      "type": "HOUSE",
+      "name": "house 14",
+      "x": 32,
+      "z": -27,
+      "yaw": 270,
+      "scale": 0.96,
+      "color": "0xFFF5A623"
+    },
+    {
+      "id": "city_auto_015",
+      "type": "COMBO_PLAZA",
+      "name": "combo plaza 15",
+      "x": -32,
+      "z": -24,
+      "yaw": 180,
+      "scale": 0.96,
+      "color": "0xFF3E8FF0"
+    },
+    {
+      "id": "city_auto_016",
+      "type": "HOUSE",
+      "name": "house 16",
+      "x": -24,
+      "z": -24,
+      "yaw": 270,
+      "scale": 1.02,
+      "color": "0xFF2EC770"
+    },
+    {
+      "id": "city_auto_017",
+      "type": "BENCH",
+      "name": "bench 17",
+      "x": -16,
+      "z": -24,
+      "yaw": 0,
+      "scale": 1.08,
+      "color": "0xFFEB4752"
+    },
+    {
+      "id": "city_auto_018",
+      "type": "CRYSTAL",
+      "name": "crystal 18",
+      "x": -8,
+      "z": -24,
+      "yaw": 90,
+      "scale": 0.82,
+      "color": "0xFF9C66F5"
+    },
+    {
+      "id": "city_auto_019",
+      "type": "STALL",
+      "name": "stall 19",
+      "x": 16,
+      "z": -24,
+      "yaw": 180,
+      "scale": 0.9,
+      "color": "0xFF00D4B4"
+    },
+    {
+      "id": "city_auto_020",
+      "type": "FOUNTAIN",
+      "name": "fountain 20",
+      "x": 24,
+      "z": -24,
+      "yaw": 270,
+      "scale": 0.96,
+      "color": "0xFFF5A623"
+    },
+    {
+      "id": "city_auto_021",
+      "type": "LAMP",
+      "name": "lamp 21",
+      "x": 32,
+      "z": -24,
+      "yaw": 0,
+      "scale": 1.02,
+      "color": "0xFF3E8FF0"
+    },
+    {
+      "id": "city_auto_022",
+      "type": "FOUNTAIN",
+      "name": "fountain 22",
+      "x": -32,
+      "z": -21,
+      "yaw": 270,
+      "scale": 1.02,
+      "color": "0xFF2EC770"
+    },
+    {
+      "id": "city_auto_023",
+      "type": "LAMP",
+      "name": "lamp 23",
+      "x": -24,
+      "z": -21,
+      "yaw": 0,
+      "scale": 1.08,
+      "color": "0xFFEB4752"
+    },
+    {
+      "id": "city_auto_024",
+      "type": "COMBO_BLOCK",
+      "name": "combo block 24",
+      "x": -16,
+      "z": -21,
+      "yaw": 90,
+      "scale": 0.82,
+      "color": "0xFF9C66F5"
+    },
+    {
+      "id": "city_auto_025",
+      "type": "TREE",
+      "name": "tree 25",
+      "x": -8,
+      "z": -21,
+      "yaw": 180,
+      "scale": 0.9,
+      "color": "0xFF00D4B4"
+    },
+    {
+      "id": "city_auto_026",
+      "type": "COMBO_GARDEN",
+      "name": "combo garden 26",
+      "x": 16,
+      "z": -21,
+      "yaw": 270,
+      "scale": 0.96,
+      "color": "0xFFF5A623"
+    },
+    {
+      "id": "city_auto_027",
+      "type": "TOWER",
+      "name": "tower 27",
+      "x": 24,
+      "z": -21,
+      "yaw": 0,
+      "scale": 1.02,
+      "color": "0xFF3E8FF0"
+    },
+    {
+      "id": "city_auto_028",
+      "type": "COMBO_PLAZA",
+      "name": "combo plaza 28",
+      "x": 32,
+      "z": -21,
+      "yaw": 90,
+      "scale": 1.08,
+      "color": "0xFF2EC770"
+    },
+    {
+      "id": "city_auto_029",
+      "type": "TOWER",
+      "name": "tower 29",
+      "x": -32,
+      "z": -18,
+      "yaw": 0,
+      "scale": 1.08,
+      "color": "0xFFEB4752"
+    },
+    {
+      "id": "city_auto_030",
+      "type": "COMBO_PLAZA",
+      "name": "combo plaza 30",
+      "x": -24,
+      "z": -18,
+      "yaw": 90,
+      "scale": 0.82,
+      "color": "0xFF9C66F5"
+    },
+    {
+      "id": "city_auto_031",
+      "type": "HOUSE",
+      "name": "house 31",
+      "x": -16,
+      "z": -18,
+      "yaw": 180,
+      "scale": 0.9,
+      "color": "0xFF00D4B4"
+    },
+    {
+      "id": "city_auto_032",
+      "type": "BENCH",
+      "name": "bench 32",
+      "x": -8,
+      "z": -18,
+      "yaw": 270,
+      "scale": 0.96,
+      "color": "0xFFF5A623"
+    },
+    {
+      "id": "city_auto_033",
+      "type": "CRYSTAL",
+      "name": "crystal 33",
+      "x": 16,
+      "z": -18,
+      "yaw": 0,
+      "scale": 1.02,
+      "color": "0xFF3E8FF0"
+    },
+    {
+      "id": "city_auto_034",
+      "type": "STALL",
+      "name": "stall 34",
+      "x": 24,
+      "z": -18,
+      "yaw": 90,
+      "scale": 1.08,
+      "color": "0xFF2EC770"
+    },
+    {
+      "id": "city_auto_035",
+      "type": "FOUNTAIN",
+      "name": "fountain 35",
+      "x": 32,
+      "z": -18,
+      "yaw": 180,
+      "scale": 0.82,
+      "color": "0xFFEB4752"
+    },
+    {
+      "id": "city_auto_036",
+      "type": "STALL",
+      "name": "stall 36",
+      "x": -32,
+      "z": -15,
+      "yaw": 90,
+      "scale": 0.82,
+      "color": "0xFF9C66F5"
+    },
+    {
+      "id": "city_auto_037",
+      "type": "FOUNTAIN",
+      "name": "fountain 37",
+      "x": -24,
+      "z": -15,
+      "yaw": 180,
+      "scale": 0.9,
+      "color": "0xFF00D4B4"
+    },
+    {
+      "id": "city_auto_038",
+      "type": "LAMP",
+      "name": "lamp 38",
+      "x": -16,
+      "z": -15,
+      "yaw": 270,
+      "scale": 0.96,
+      "color": "0xFFF5A623"
+    },
+    {
+      "id": "city_auto_039",
+      "type": "COMBO_BLOCK",
+      "name": "combo block 39",
+      "x": -8,
+      "z": -15,
+      "yaw": 0,
+      "scale": 1.02,
+      "color": "0xFF3E8FF0"
+    },
+    {
+      "id": "city_auto_040",
+      "type": "TREE",
+      "name": "tree 40",
+      "x": 16,
+      "z": -15,
+      "yaw": 90,
+      "scale": 1.08,
+      "color": "0xFF2EC770"
+    },
+    {
+      "id": "city_auto_041",
+      "type": "COMBO_GARDEN",
+      "name": "combo garden 41",
+      "x": 24,
+      "z": -15,
+      "yaw": 180,
+      "scale": 0.82,
+      "color": "0xFFEB4752"
+    },
+    {
+      "id": "city_auto_042",
+      "type": "TOWER",
+      "name": "tower 42",
+      "x": 32,
+      "z": -15,
+      "yaw": 270,
+      "scale": 0.9,
+      "color": "0xFF9C66F5"
+    },
+    {
+      "id": "city_auto_043",
+      "type": "COMBO_GARDEN",
+      "name": "combo garden 43",
+      "x": -32,
+      "z": -12,
+      "yaw": 180,
+      "scale": 0.9,
+      "color": "0xFF00D4B4"
+    },
+    {
+      "id": "city_auto_044",
+      "type": "TOWER",
+      "name": "tower 44",
+      "x": -24,
+      "z": -12,
+      "yaw": 270,
+      "scale": 0.96,
+      "color": "0xFFF5A623"
+    },
+    {
+      "id": "city_auto_045",
+      "type": "COMBO_PLAZA",
+      "name": "combo plaza 45",
+      "x": -16,
+      "z": -12,
+      "yaw": 0,
+      "scale": 1.02,
+      "color": "0xFF3E8FF0"
+    },
+    {
+      "id": "city_auto_046",
+      "type": "HOUSE",
+      "name": "house 46",
+      "x": -8,
+      "z": -12,
+      "yaw": 90,
+      "scale": 1.08,
+      "color": "0xFF2EC770"
+    },
+    {
+      "id": "city_auto_047",
+      "type": "BENCH",
+      "name": "bench 47",
+      "x": 16,
+      "z": -12,
+      "yaw": 180,
+      "scale": 0.82,
+      "color": "0xFFEB4752"
+    },
+    {
+      "id": "city_auto_048",
+      "type": "CRYSTAL",
+      "name": "crystal 48",
+      "x": 24,
+      "z": -12,
+      "yaw": 270,
+      "scale": 0.9,
+      "color": "0xFF9C66F5"
+    },
+    {
+      "id": "city_auto_049",
+      "type": "STALL",
+      "name": "stall 49",
+      "x": 32,
+      "z": -12,
+      "yaw": 0,
+      "scale": 0.96,
+      "color": "0xFF00D4B4"
+    },
+    {
+      "id": "city_auto_050",
+      "type": "CRYSTAL",
+      "name": "crystal 50",
+      "x": -32,
+      "z": -9,
+      "yaw": 270,
+      "scale": 0.96,
+      "color": "0xFFF5A623"
+    },
+    {
+      "id": "city_auto_051",
+      "type": "STALL",
+      "name": "stall 51",
+      "x": -24,
+      "z": -9,
+      "yaw": 0,
+      "scale": 1.02,
+      "color": "0xFF3E8FF0"
+    },
+    {
+      "id": "city_auto_052",
+      "type": "FOUNTAIN",
+      "name": "fountain 52",
+      "x": -16,
+      "z": -9,
+      "yaw": 90,
+      "scale": 1.08,
+      "color": "0xFF2EC770"
+    },
+    {
+      "id": "city_auto_053",
+      "type": "LAMP",
+      "name": "lamp 53",
+      "x": -8,
+      "z": -9,
+      "yaw": 180,
+      "scale": 0.82,
+      "color": "0xFFEB4752"
+    },
+    {
+      "id": "city_auto_054",
+      "type": "COMBO_BLOCK",
+      "name": "combo block 54",
+      "x": 16,
+      "z": -9,
+      "yaw": 270,
+      "scale": 0.9,
+      "color": "0xFF9C66F5"
+    },
+    {
+      "id": "city_auto_055",
+      "type": "TREE",
+      "name": "tree 55",
+      "x": 24,
+      "z": -9,
+      "yaw": 0,
+      "scale": 0.96,
+      "color": "0xFF00D4B4"
+    },
+    {
+      "id": "city_auto_056",
+      "type": "COMBO_GARDEN",
+      "name": "combo garden 56",
+      "x": 32,
+      "z": -9,
+      "yaw": 90,
+      "scale": 1.02,
+      "color": "0xFFF5A623"
+    },
+    {
+      "id": "city_auto_057",
+      "type": "TREE",
+      "name": "tree 57",
+      "x": -32,
+      "z": -6,
+      "yaw": 0,
+      "scale": 1.02,
+      "color": "0xFF3E8FF0"
+    },
+    {
+      "id": "city_auto_058",
+      "type": "COMBO_GARDEN",
+      "name": "combo garden 58",
+      "x": -24,
+      "z": -6,
+      "yaw": 90,
+      "scale": 1.08,
+      "color": "0xFF2EC770"
+    },
+    {
+      "id": "city_auto_059",
+      "type": "TOWER",
+      "name": "tower 59",
+      "x": -16,
+      "z": -6,
+      "yaw": 180,
+      "scale": 0.82,
+      "color": "0xFFEB4752"
+    },
+    {
+      "id": "city_auto_060",
+      "type": "COMBO_PLAZA",
+      "name": "combo plaza 60",
+      "x": -8,
+      "z": -6,
+      "yaw": 270,
+      "scale": 0.9,
+      "color": "0xFF9C66F5"
+    },
+    {
+      "id": "city_auto_061",
+      "type": "HOUSE",
+      "name": "house 61",
+      "x": 16,
+      "z": -6,
+      "yaw": 0,
+      "scale": 0.96,
+      "color": "0xFF00D4B4"
+    },
+    {
+      "id": "city_auto_062",
+      "type": "BENCH",
+      "name": "bench 62",
+      "x": 24,
+      "z": -6,
+      "yaw": 90,
+      "scale": 1.02,
+      "color": "0xFFF5A623"
+    },
+    {
+      "id": "city_auto_063",
+      "type": "CRYSTAL",
+      "name": "crystal 63",
+      "x": 32,
+      "z": -6,
+      "yaw": 180,
+      "scale": 1.08,
+      "color": "0xFF3E8FF0"
+    },
+    {
+      "id": "city_auto_064",
+      "type": "BENCH",
+      "name": "bench 64",
+      "x": -32,
+      "z": -3,
+      "yaw": 90,
+      "scale": 1.08,
+      "color": "0xFF2EC770"
+    },
+    {
+      "id": "city_auto_065",
+      "type": "CRYSTAL",
+      "name": "crystal 65",
+      "x": -24,
+      "z": -3,
+      "yaw": 180,
+      "scale": 0.82,
+      "color": "0xFFEB4752"
+    },
+    {
+      "id": "city_auto_066",
+      "type": "STALL",
+      "name": "stall 66",
+      "x": -16,
+      "z": -3,
+      "yaw": 270,
+      "scale": 0.9,
+      "color": "0xFF9C66F5"
+    },
+    {
+      "id": "city_auto_067",
+      "type": "FOUNTAIN",
+      "name": "fountain 67",
+      "x": -8,
+      "z": -3,
+      "yaw": 0,
+      "scale": 0.96,
+      "color": "0xFF00D4B4"
+    },
+    {
+      "id": "city_auto_068",
+      "type": "LAMP",
+      "name": "lamp 68",
+      "x": 16,
+      "z": -3,
+      "yaw": 90,
+      "scale": 1.02,
+      "color": "0xFFF5A623"
+    },
+    {
+      "id": "city_auto_069",
+      "type": "COMBO_BLOCK",
+      "name": "combo block 69",
+      "x": 24,
+      "z": -3,
+      "yaw": 180,
+      "scale": 1.08,
+      "color": "0xFF3E8FF0"
+    },
+    {
+      "id": "city_auto_070",
+      "type": "TREE",
+      "name": "tree 70",
+      "x": 32,
+      "z": -3,
+      "yaw": 270,
+      "scale": 0.82,
+      "color": "0xFF2EC770"
+    },
+    {
+      "id": "city_auto_071",
+      "type": "COMBO_BLOCK",
+      "name": "combo block 71",
+      "x": -32,
+      "z": 0,
+      "yaw": 180,
+      "scale": 0.82,
+      "color": "0xFFEB4752"
+    },
+    {
+      "id": "city_auto_072",
+      "type": "TREE",
+      "name": "tree 72",
+      "x": -24,
+      "z": 0,
+      "yaw": 270,
+      "scale": 0.9,
+      "color": "0xFF9C66F5"
+    },
+    {
+      "id": "city_auto_073",
+      "type": "COMBO_GARDEN",
+      "name": "combo garden 73",
+      "x": -16,
+      "z": 0,
+      "yaw": 0,
+      "scale": 0.96,
+      "color": "0xFF00D4B4"
+    },
+    {
+      "id": "city_auto_074",
+      "type": "TOWER",
+      "name": "tower 74",
+      "x": -8,
+      "z": 0,
+      "yaw": 90,
+      "scale": 1.02,
+      "color": "0xFFF5A623"
+    },
+    {
+      "id": "city_auto_075",
+      "type": "COMBO_PLAZA",
+      "name": "combo plaza 75",
+      "x": 16,
+      "z": 0,
+      "yaw": 180,
+      "scale": 1.08,
+      "color": "0xFF3E8FF0"
+    },
+    {
+      "id": "city_auto_076",
+      "type": "HOUSE",
+      "name": "house 76",
+      "x": 24,
+      "z": 0,
+      "yaw": 270,
+      "scale": 0.82,
+      "color": "0xFF2EC770"
+    },
+    {
+      "id": "city_auto_077",
+      "type": "BENCH",
+      "name": "bench 77",
+      "x": 32,
+      "z": 0,
+      "yaw": 0,
+      "scale": 0.9,
+      "color": "0xFFEB4752"
+    },
+    {
+      "id": "city_auto_078",
+      "type": "HOUSE",
+      "name": "house 78",
+      "x": -32,
+      "z": 3,
+      "yaw": 270,
+      "scale": 0.9,
+      "color": "0xFF9C66F5"
+    },
+    {
+      "id": "city_auto_079",
+      "type": "BENCH",
+      "name": "bench 79",
+      "x": -24,
+      "z": 3,
+      "yaw": 0,
+      "scale": 0.96,
+      "color": "0xFF00D4B4"
+    },
+    {
+      "id": "city_auto_080",
+      "type": "CRYSTAL",
+      "name": "crystal 80",
+      "x": -16,
+      "z": 3,
+      "yaw": 90,
+      "scale": 1.02,
+      "color": "0xFFF5A623"
+    },
+    {
+      "id": "city_auto_081",
+      "type": "STALL",
+      "name": "stall 81",
+      "x": -8,
+      "z": 3,
+      "yaw": 180,
+      "scale": 1.08,
+      "color": "0xFF3E8FF0"
+    },
+    {
+      "id": "city_auto_082",
+      "type": "FOUNTAIN",
+      "name": "fountain 82",
+      "x": 16,
+      "z": 3,
+      "yaw": 270,
+      "scale": 0.82,
+      "color": "0xFF2EC770"
+    },
+    {
+      "id": "city_auto_083",
+      "type": "LAMP",
+      "name": "lamp 83",
+      "x": 24,
+      "z": 3,
+      "yaw": 0,
+      "scale": 0.9,
+      "color": "0xFFEB4752"
+    },
+    {
+      "id": "city_auto_084",
+      "type": "COMBO_BLOCK",
+      "name": "combo block 84",
+      "x": 32,
+      "z": 3,
+      "yaw": 90,
+      "scale": 0.96,
+      "color": "0xFF9C66F5"
+    },
+    {
+      "id": "city_auto_085",
+      "type": "LAMP",
+      "name": "lamp 85",
+      "x": -32,
+      "z": 6,
+      "yaw": 0,
+      "scale": 0.96,
+      "color": "0xFF00D4B4"
+    },
+    {
+      "id": "city_auto_086",
+      "type": "COMBO_BLOCK",
+      "name": "combo block 86",
+      "x": -24,
+      "z": 6,
+      "yaw": 90,
+      "scale": 1.02,
+      "color": "0xFFF5A623"
+    },
+    {
+      "id": "city_auto_087",
+      "type": "TREE",
+      "name": "tree 87",
+      "x": -16,
+      "z": 6,
+      "yaw": 180,
+      "scale": 1.08,
+      "color": "0xFF3E8FF0"
+    },
+    {
+      "id": "city_auto_088",
+      "type": "COMBO_GARDEN",
+      "name": "combo garden 88",
+      "x": -8,
+      "z": 6,
+      "yaw": 270,
+      "scale": 0.82,
+      "color": "0xFF2EC770"
+    },
+    {
+      "id": "city_auto_089",
+      "type": "TOWER",
+      "name": "tower 89",
+      "x": 16,
+      "z": 6,
+      "yaw": 0,
+      "scale": 0.9,
+      "color": "0xFFEB4752"
+    },
+    {
+      "id": "city_auto_090",
+      "type": "COMBO_PLAZA",
+      "name": "combo plaza 90",
+      "x": 24,
+      "z": 6,
+      "yaw": 90,
+      "scale": 0.96,
+      "color": "0xFF9C66F5"
+    },
+    {
+      "id": "city_auto_091",
+      "type": "HOUSE",
+      "name": "house 91",
+      "x": 32,
+      "z": 6,
+      "yaw": 180,
+      "scale": 1.02,
+      "color": "0xFF00D4B4"
+    },
+    {
+      "id": "city_auto_092",
+      "type": "COMBO_PLAZA",
+      "name": "combo plaza 92",
+      "x": -32,
+      "z": 9,
+      "yaw": 90,
+      "scale": 1.02,
+      "color": "0xFFF5A623"
+    },
+    {
+      "id": "city_auto_093",
+      "type": "HOUSE",
+      "name": "house 93",
+      "x": -24,
+      "z": 9,
+      "yaw": 180,
+      "scale": 1.08,
+      "color": "0xFF3E8FF0"
+    },
+    {
+      "id": "city_auto_094",
+      "type": "BENCH",
+      "name": "bench 94",
+      "x": -16,
+      "z": 9,
+      "yaw": 270,
+      "scale": 0.82,
+      "color": "0xFF2EC770"
+    },
+    {
+      "id": "city_auto_095",
+      "type": "CRYSTAL",
+      "name": "crystal 95",
+      "x": -8,
+      "z": 9,
+      "yaw": 0,
+      "scale": 0.9,
+      "color": "0xFFEB4752"
+    },
+    {
+      "id": "city_auto_096",
+      "type": "STALL",
+      "name": "stall 96",
+      "x": 16,
+      "z": 9,
+      "yaw": 90,
+      "scale": 0.96,
+      "color": "0xFF9C66F5"
+    },
+    {
+      "id": "city_auto_097",
+      "type": "FOUNTAIN",
+      "name": "fountain 97",
+      "x": 24,
+      "z": 9,
+      "yaw": 180,
+      "scale": 1.02,
+      "color": "0xFF00D4B4"
+    },
+    {
+      "id": "city_auto_098",
+      "type": "LAMP",
+      "name": "lamp 98",
+      "x": 32,
+      "z": 9,
+      "yaw": 270,
+      "scale": 1.08,
+      "color": "0xFFF5A623"
+    },
+    {
+      "id": "city_auto_099",
+      "type": "FOUNTAIN",
+      "name": "fountain 99",
+      "x": -32,
+      "z": 12,
+      "yaw": 180,
+      "scale": 1.08,
+      "color": "0xFF3E8FF0"
+    },
+    {
+      "id": "city_auto_100",
+      "type": "LAMP",
+      "name": "lamp 100",
+      "x": -24,
+      "z": 12,
+      "yaw": 270,
+      "scale": 0.82,
+      "color": "0xFF2EC770"
+    },
+    {
+      "id": "city_auto_101",
+      "type": "COMBO_BLOCK",
+      "name": "combo block 101",
+      "x": -16,
+      "z": 12,
+      "yaw": 0,
+      "scale": 0.9,
+      "color": "0xFFEB4752"
+    },
+    {
+      "id": "city_auto_102",
+      "type": "TREE",
+      "name": "tree 102",
+      "x": -8,
+      "z": 12,
+      "yaw": 90,
+      "scale": 0.96,
+      "color": "0xFF9C66F5"
+    },
+    {
+      "id": "city_auto_103",
+      "type": "COMBO_GARDEN",
+      "name": "combo garden 103",
+      "x": 16,
+      "z": 12,
+      "yaw": 180,
+      "scale": 1.02,
+      "color": "0xFF00D4B4"
+    },
+    {
+      "id": "city_auto_104",
+      "type": "TOWER",
+      "name": "tower 104",
+      "x": 24,
+      "z": 12,
+      "yaw": 270,
+      "scale": 1.08,
+      "color": "0xFFF5A623"
+    },
+    {
+      "id": "city_auto_105",
+      "type": "COMBO_PLAZA",
+      "name": "combo plaza 105",
+      "x": 32,
+      "z": 12,
+      "yaw": 0,
+      "scale": 0.82,
+      "color": "0xFF3E8FF0"
+    },
+    {
+      "id": "city_auto_106",
+      "type": "TOWER",
+      "name": "tower 106",
+      "x": -32,
+      "z": 15,
+      "yaw": 270,
+      "scale": 0.82,
+      "color": "0xFF2EC770"
+    },
+    {
+      "id": "city_auto_107",
+      "type": "COMBO_PLAZA",
+      "name": "combo plaza 107",
+      "x": -24,
+      "z": 15,
+      "yaw": 0,
+      "scale": 0.9,
+      "color": "0xFFEB4752"
+    },
+    {
+      "id": "city_auto_108",
+      "type": "HOUSE",
+      "name": "house 108",
+      "x": -16,
+      "z": 15,
+      "yaw": 90,
+      "scale": 0.96,
+      "color": "0xFF9C66F5"
+    },
+    {
+      "id": "city_auto_109",
+      "type": "BENCH",
+      "name": "bench 109",
+      "x": -8,
+      "z": 15,
+      "yaw": 180,
+      "scale": 1.02,
+      "color": "0xFF00D4B4"
+    },
+    {
+      "id": "city_auto_110",
+      "type": "CRYSTAL",
+      "name": "crystal 110",
+      "x": 16,
+      "z": 15,
+      "yaw": 270,
+      "scale": 1.08,
+      "color": "0xFFF5A623"
+    },
+    {
+      "id": "city_auto_111",
+      "type": "STALL",
+      "name": "stall 111",
+      "x": 24,
+      "z": 15,
+      "yaw": 0,
+      "scale": 0.82,
+      "color": "0xFF3E8FF0"
+    },
+    {
+      "id": "city_auto_112",
+      "type": "FOUNTAIN",
+      "name": "fountain 112",
+      "x": 32,
+      "z": 15,
+      "yaw": 90,
+      "scale": 0.9,
+      "color": "0xFF2EC770"
+    },
+    {
+      "id": "city_auto_113",
+      "type": "STALL",
+      "name": "stall 113",
+      "x": -32,
+      "z": 18,
+      "yaw": 0,
+      "scale": 0.9,
+      "color": "0xFFEB4752"
+    },
+    {
+      "id": "city_auto_114",
+      "type": "FOUNTAIN",
+      "name": "fountain 114",
+      "x": -24,
+      "z": 18,
+      "yaw": 90,
+      "scale": 0.96,
+      "color": "0xFF9C66F5"
+    },
+    {
+      "id": "city_auto_115",
+      "type": "LAMP",
+      "name": "lamp 115",
+      "x": -16,
+      "z": 18,
+      "yaw": 180,
+      "scale": 1.02,
+      "color": "0xFF00D4B4"
+    },
+    {
+      "id": "city_auto_116",
+      "type": "COMBO_BLOCK",
+      "name": "combo block 116",
+      "x": -8,
+      "z": 18,
+      "yaw": 270,
+      "scale": 1.08,
+      "color": "0xFFF5A623"
+    },
+    {
+      "id": "city_auto_117",
+      "type": "TREE",
+      "name": "tree 117",
+      "x": 16,
+      "z": 18,
+      "yaw": 0,
+      "scale": 0.82,
+      "color": "0xFF3E8FF0"
+    },
+    {
+      "id": "city_auto_118",
+      "type": "COMBO_GARDEN",
+      "name": "combo garden 118",
+      "x": 24,
+      "z": 18,
+      "yaw": 90,
+      "scale": 0.9,
+      "color": "0xFF2EC770"
+    },
+    {
+      "id": "city_auto_119",
+      "type": "TOWER",
+      "name": "tower 119",
+      "x": 32,
+      "z": 18,
+      "yaw": 180,
+      "scale": 0.96,
+      "color": "0xFFEB4752"
+    },
+    {
+      "id": "city_auto_120",
+      "type": "COMBO_GARDEN",
+      "name": "combo garden 120",
+      "x": -32,
+      "z": 21,
+      "yaw": 90,
+      "scale": 0.96,
+      "color": "0xFF9C66F5"
+    },
+    {
+      "id": "city_auto_121",
+      "type": "TOWER",
+      "name": "tower 121",
+      "x": -24,
+      "z": 21,
+      "yaw": 180,
+      "scale": 1.02,
+      "color": "0xFF00D4B4"
+    },
+    {
+      "id": "city_auto_122",
+      "type": "COMBO_PLAZA",
+      "name": "combo plaza 122",
+      "x": -16,
+      "z": 21,
+      "yaw": 270,
+      "scale": 1.08,
+      "color": "0xFFF5A623"
+    },
+    {
+      "id": "city_auto_123",
+      "type": "HOUSE",
+      "name": "house 123",
+      "x": -8,
+      "z": 21,
+      "yaw": 0,
+      "scale": 0.82,
+      "color": "0xFF3E8FF0"
+    },
+    {
+      "id": "city_auto_124",
+      "type": "BENCH",
+      "name": "bench 124",
+      "x": 16,
+      "z": 21,
+      "yaw": 90,
+      "scale": 0.9,
+      "color": "0xFF2EC770"
+    },
+    {
+      "id": "city_auto_125",
+      "type": "CRYSTAL",
+      "name": "crystal 125",
+      "x": 24,
+      "z": 21,
+      "yaw": 180,
+      "scale": 0.96,
+      "color": "0xFFEB4752"
+    },
+    {
+      "id": "city_auto_126",
+      "type": "STALL",
+      "name": "stall 126",
+      "x": 32,
+      "z": 21,
+      "yaw": 270,
+      "scale": 1.02,
+      "color": "0xFF9C66F5"
+    },
+    {
+      "id": "city_auto_127",
+      "type": "CRYSTAL",
+      "name": "crystal 127",
+      "x": -32,
+      "z": 24,
+      "yaw": 180,
+      "scale": 1.02,
+      "color": "0xFF00D4B4"
+    },
+    {
+      "id": "city_auto_128",
+      "type": "STALL",
+      "name": "stall 128",
+      "x": -24,
+      "z": 24,
+      "yaw": 270,
+      "scale": 1.08,
+      "color": "0xFFF5A623"
+    },
+    {
+      "id": "city_auto_129",
+      "type": "FOUNTAIN",
+      "name": "fountain 129",
+      "x": -16,
+      "z": 24,
+      "yaw": 0,
+      "scale": 0.82,
+      "color": "0xFF3E8FF0"
+    },
+    {
+      "id": "city_auto_130",
+      "type": "LAMP",
+      "name": "lamp 130",
+      "x": -8,
+      "z": 24,
+      "yaw": 90,
+      "scale": 0.9,
+      "color": "0xFF2EC770"
+    },
+    {
+      "id": "city_auto_131",
+      "type": "COMBO_BLOCK",
+      "name": "combo block 131",
+      "x": 16,
+      "z": 24,
+      "yaw": 180,
+      "scale": 0.96,
+      "color": "0xFFEB4752"
+    },
+    {
+      "id": "city_auto_132",
+      "type": "TREE",
+      "name": "tree 132",
+      "x": 24,
+      "z": 24,
+      "yaw": 270,
+      "scale": 1.02,
+      "color": "0xFF9C66F5"
+    },
+    {
+      "id": "city_auto_133",
+      "type": "COMBO_GARDEN",
+      "name": "combo garden 133",
+      "x": 32,
+      "z": 24,
+      "yaw": 0,
+      "scale": 1.08,
+      "color": "0xFF00D4B4"
+    },
+    {
+      "id": "city_auto_134",
+      "type": "TREE",
+      "name": "tree 134",
+      "x": -32,
+      "z": 27,
+      "yaw": 270,
+      "scale": 1.08,
+      "color": "0xFFF5A623"
+    },
+    {
+      "id": "city_auto_135",
+      "type": "COMBO_GARDEN",
+      "name": "combo garden 135",
+      "x": -24,
+      "z": 27,
+      "yaw": 0,
+      "scale": 0.82,
+      "color": "0xFF3E8FF0"
+    },
+    {
+      "id": "city_auto_136",
+      "type": "TOWER",
+      "name": "tower 136",
+      "x": -16,
+      "z": 27,
+      "yaw": 90,
+      "scale": 0.9,
+      "color": "0xFF2EC770"
+    },
+    {
+      "id": "city_auto_137",
+      "type": "COMBO_PLAZA",
+      "name": "combo plaza 137",
+      "x": -8,
+      "z": 27,
+      "yaw": 180,
+      "scale": 0.96,
+      "color": "0xFFEB4752"
+    },
+    {
+      "id": "city_auto_138",
+      "type": "HOUSE",
+      "name": "house 138",
+      "x": 16,
+      "z": 27,
+      "yaw": 270,
+      "scale": 1.02,
+      "color": "0xFF9C66F5"
+    },
+    {
+      "id": "city_auto_139",
+      "type": "BENCH",
+      "name": "bench 139",
+      "x": 24,
+      "z": 27,
+      "yaw": 0,
+      "scale": 1.08,
+      "color": "0xFF00D4B4"
+    },
+    {
+      "id": "city_auto_140",
+      "type": "CRYSTAL",
+      "name": "crystal 140",
+      "x": 32,
+      "z": 27,
+      "yaw": 90,
+      "scale": 0.82,
+      "color": "0xFFF5A623"
+    },
+    {
+      "id": "city_auto_141",
+      "type": "BENCH",
+      "name": "bench 141",
+      "x": -32,
+      "z": 30,
+      "yaw": 0,
+      "scale": 0.82,
+      "color": "0xFF3E8FF0"
+    },
+    {
+      "id": "city_auto_142",
+      "type": "CRYSTAL",
+      "name": "crystal 142",
+      "x": -24,
+      "z": 30,
+      "yaw": 90,
+      "scale": 0.9,
+      "color": "0xFF2EC770"
+    },
+    {
+      "id": "city_auto_143",
+      "type": "STALL",
+      "name": "stall 143",
+      "x": -16,
+      "z": 30,
+      "yaw": 180,
+      "scale": 0.96,
+      "color": "0xFFEB4752"
+    },
+    {
+      "id": "city_auto_144",
+      "type": "FOUNTAIN",
+      "name": "fountain 144",
+      "x": -8,
+      "z": 30,
+      "yaw": 270,
+      "scale": 1.02,
+      "color": "0xFF9C66F5"
+    },
+    {
+      "id": "city_auto_145",
+      "type": "LAMP",
+      "name": "lamp 145",
+      "x": 16,
+      "z": 30,
+      "yaw": 0,
+      "scale": 1.08,
+      "color": "0xFF00D4B4"
+    },
+    {
+      "id": "city_auto_146",
+      "type": "COMBO_BLOCK",
+      "name": "combo block 146",
+      "x": 24,
+      "z": 30,
+      "yaw": 90,
+      "scale": 0.82,
+      "color": "0xFFF5A623"
+    },
+    {
+      "id": "city_auto_147",
+      "type": "TREE",
+      "name": "tree 147",
+      "x": 32,
+      "z": 30,
+      "yaw": 180,
+      "scale": 0.9,
+      "color": "0xFF3E8FF0"
+    }
+  ]
+}
