@@ -18,8 +18,7 @@ jobs:
   build:
     name: Build City Fictor APK
     runs-on: ubuntu-latest
-    timeout-minutes: 45
-
+    timeout-minutes: 60
     steps:
       - name: Checkout source
         uses: actions/checkout@v4
@@ -30,28 +29,49 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
-
-      - name: Install Android SDK packages
-        run: sdkmanager "platforms;android-36" "build-tools;36.0.0"
+      # GitHub's Ubuntu runner already includes Android command-line tools.
+      # Avoid a second SDK installer (the previous failing step).
+      - name: Configure Android SDK
+        shell: bash
+        run: |
+          set -euxo pipefail
+          SDK_ROOT="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          echo "ANDROID_HOME=$SDK_ROOT" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$SDK_ROOT" >> "$GITHUB_ENV"
+          if [ -x "$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager" ]; then
+            echo "$SDK_ROOT/cmdline-tools/latest/bin" >> "$GITHUB_PATH"
+          elif command -v sdkmanager >/dev/null 2>&1; then
+            command -v sdkmanager
+          else
+            find "$SDK_ROOT" -name sdkmanager -type f | head -1
+            exit 1
+          fi
+          yes | sdkmanager --licenses >/dev/null || true
+          sdkmanager "platforms;android-36" "build-tools;36.0.0" "platform-tools"
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
 
-      - name: Build debug APK
+      - name: Validate Gradle wrapper
         run: |
           chmod +x ./gradlew
-          ./gradlew --no-daemon clean assembleDebug
+          ./gradlew --version
+
+      - name: Build debug APK
+        run: ./gradlew --no-daemon --stacktrace clean assembleDebug
 
       - name: Verify APK
-        run: test -s app/build/outputs/apk/debug/app-debug.apk
+        run: |
+          test -s app/build/outputs/apk/debug/app-debug.apk
+          mkdir -p dist
+          cp app/build/outputs/apk/debug/app-debug.apk dist/City-Fictor-debug.apk
+          sha256sum dist/City-Fictor-debug.apk > dist/SHA256SUMS.txt
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: City-Fictor-APK
-          path: app/build/outputs/apk/debug/app-debug.apk
+          path: dist/*
           if-no-files-found: error
           retention-days: 30
 
@@ -61,6 +81,8 @@ jobs:
         with:
           tag_name: apk-build-${{ github.run_number }}
           name: City Fictor APK Build ${{ github.run_number }}
-          files: app/build/outputs/apk/debug/app-debug.apk
+          files: |
+            dist/City-Fictor-debug.apk
+            dist/SHA256SUMS.txt
           fail_on_unmatched_files: true
           generate_release_notes: true
