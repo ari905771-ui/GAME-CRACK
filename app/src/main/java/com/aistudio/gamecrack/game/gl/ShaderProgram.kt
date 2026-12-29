@@ -138,7 +138,14 @@ class SmoothShaderProgram {
 
                 float dist = length(uCameraPos - vWorldPos);
                 float fogFactor = clamp(1.0 - exp(-pow(dist * uFogDensity, 1.65)), 0.0, 1.0);
-                vec3 finalColor = mix(lit, uFogColor, fogFactor);
+                // Gentle filmic tone mapping keeps bright streets and character colors readable.
+                vec3 graded = lit / (lit + vec3(1.0));
+                graded = pow(max(graded, vec3(0.0)), vec3(0.94));
+                float contrast = 1.035;
+                graded = clamp((graded - 0.5) * contrast + 0.5, 0.0, 1.0);
+
+                // Distance fog blends the scene softly into the sky without washing out nearby objects.
+                vec3 finalColor = mix(graded, uFogColor, fogFactor);
 
                 gl_FragColor = vec4(finalColor, uAlpha);
             }
