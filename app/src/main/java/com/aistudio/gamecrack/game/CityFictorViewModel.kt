@@ -113,9 +113,20 @@ class CityFictorViewModel(application: Application) : AndroidViewModel(applicati
 
         viewModelScope.launch {
             val saved = repository.load()
-            val decodedWorld = saved.worldBlueprintJson?.let { json ->
+            val savedWorld = saved.worldBlueprintJson?.let { json ->
                 CityBlueprintCodec.decode(json).getOrNull()
             }
+            // First launch: load the bundled 147-object full-city blueprint.
+            // A valid player-saved blueprint always takes priority over the default map.
+            val bundledWorld = if (savedWorld == null) {
+                runCatching {
+                    getApplication<Application>().assets.open("maps/full_city_147.json")
+                        .bufferedReader().use { reader ->
+                            CityBlueprintCodec.decode(reader.readText()).getOrNull()
+                        }
+                }.getOrNull()
+            } else null
+            val decodedWorld = savedWorld ?: bundledWorld
             val decodedProfile = saved.characterProfileJson?.let { json ->
                 CharacterProfileCodec.decode(json, saved.avatarFilePath).getOrNull()
             } ?: CustomCharacterProfile(avatarFilePath = saved.avatarFilePath)
