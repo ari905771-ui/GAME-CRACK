@@ -43,6 +43,11 @@
                 <data android:pathPattern=".*\\.gltf" />
                 <data android:pathPattern=".*\\.GLTF" />
                 <data android:pathPattern=".*\\.fbx" />
+                <data android:pathPattern=".*\\.zip" />
+                <data android:pathPattern=".*\\.ZIP" />
+                <data android:pathPattern=".*\\.stl" />
+                <data android:pathPattern=".*\\.dae" />
+                <data android:pathPattern=".*\\.3ds" />
                 <data android:pathPattern=".*\\.mtl" />
                 <data android:pathPattern=".*\\.json" />
             </intent-filter>
