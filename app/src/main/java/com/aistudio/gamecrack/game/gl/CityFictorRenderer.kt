@@ -60,26 +60,27 @@ class CityFictorRenderer(
     private var camY = 6f
     private var camZ = 14f
 
-    private val rainSeeds = List(54) { idx ->
-        floatArrayOf(
-            ((idx * 37) % 100) / 100f * 26f - 13f,
-            ((idx * 53) % 100) / 100f * 12f,
-            ((idx * 71) % 100) / 100f * 26f - 13f
-        )
-    }
+    private var isMidRangeMaliGpu = false
+    private var rainSeeds = createRainSeeds(54)
 
     override fun onSurfaceCreated(gl: GL10?, config: EGLConfig?) {
         GLES20.glEnable(GLES20.GL_DEPTH_TEST)
         GLES20.glEnable(GLES20.GL_BLEND)
         GLES20.glBlendFunc(GLES20.GL_SRC_ALPHA, GLES20.GL_ONE_MINUS_SRC_ALPHA)
 
+        // Helio G99 devices commonly expose the Mali-G57 MC2 renderer.
+        // Use fewer tessellation segments and rain streaks on this GPU tier.
+        val gpuName = GLES20.glGetString(GLES20.GL_RENDERER).orEmpty().lowercase()
+        isMidRangeMaliGpu = gpuName.contains("mali-g57") || gpuName.contains("mali-g52")
+        rainSeeds = createRainSeeds(if (isMidRangeMaliGpu) 30 else 54)
+
         shader = SmoothShaderProgram()
         skyShader = SkyGradientProgram()
         boxMesh = MeshBuilder.createUnitBox()
-        sphereMesh = MeshBuilder.createSmoothSphere(14, 18)
-        cylinderMesh = MeshBuilder.createSmoothCylinder(14)
+        sphereMesh = if (isMidRangeMaliGpu) MeshBuilder.createSmoothSphere(10, 14) else MeshBuilder.createSmoothSphere(14, 18)
+        cylinderMesh = MeshBuilder.createSmoothCylinder(if (isMidRangeMaliGpu) 10 else 14)
         roofMesh = MeshBuilder.createPitchedRoof()
-        discMesh = MeshBuilder.createDisc(18)
+        discMesh = MeshBuilder.createDisc(if (isMidRangeMaliGpu) 12 else 18)
 
         val quad = floatArrayOf(-1f, -1f, 1f, -1f, -1f, 1f, -1f, 1f, 1f, -1f, 1f, 1f)
         skyQuad = ByteBuffer.allocateDirect(quad.size * 4)
@@ -337,6 +338,14 @@ class CityFictorRenderer(
             drawMesh(boxMesh, bx - rx * 0.46f, by + 0.08f + flap, bz - rz * 0.46f, 0.68f, 0.07f, 0.24f, yaw, birdBrightness, birdBrightness, birdBrightness)
             drawMesh(boxMesh, bx + rx * 0.46f, by + 0.08f + flap, bz + rz * 0.46f, 0.68f, 0.07f, 0.24f, yaw, birdBrightness, birdBrightness, birdBrightness)
         }
+    }
+
+    private fun createRainSeeds(count: Int): List<FloatArray> = List(count) { idx ->
+        floatArrayOf(
+            ((idx * 37) % 100) / 100f * 26f - 13f,
+            ((idx * 53) % 100) / 100f * 12f,
+            ((idx * 71) % 100) / 100f * 26f - 13f
+        )
     }
 
     private fun drawRainParticles(t: Float) {
