@@ -5,13 +5,13 @@ plugins {
 
 android {
     namespace = "com.aistudio.gamecrack"
-    compileSdk = 36
+    compileSdk = 37
 
     defaultConfig {
         applicationId = "com.aistudio.gamecrack.kxmpzq"
         minSdk = 26
-        targetSdk = 36
-        versionCode = 1
+        targetSdk = 37
+        versionCode = 2
         versionName = "1.0"
     }
 
