@@ -242,7 +242,6 @@ class CityFictorRenderer(
                 drawBuildGhost(t, nightFactor)
             }
             drawPortalBeacons(t)
-            drawCustomImportedObj(t, nightFactor, shadowOffX, shadowOffZ)
             drawPersonalCar(nightFactor + rainFactor * 0.4f, shadowOffX, shadowOffZ)
             drawPersonalMotorbike(nightFactor + rainFactor * 0.4f, shadowOffX, shadowOffZ)
         } else {
