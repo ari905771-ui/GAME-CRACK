@@ -77,6 +77,12 @@ class PersonalAssetInspector(private val context: Context) {
                     if (ext == "apk") "Paket APK / ZIP" else "Arsip ZIP"
                 ext == "obj" -> "Model 3D Wavefront OBJ"
                 ext == "fbx" -> "Model 3D Autodesk FBX"
+                ext == "glb" -> "Model 3D glTF Binary (.GLB)"
+                ext == "gltf" -> "Model 3D glTF JSON (.GLTF)"
+                ext == "zip" -> "Arsip ZIP (dapat berisi OBJ / GLB / GLTF / FBX)"
+                ext == "stl" -> "Model 3D STL"
+                ext == "dae" -> "Model 3D COLLADA"
+                ext == "3ds" -> "Model 3D 3DS"
                 else -> "Berkas Biner / Dokumen"
             }
 
