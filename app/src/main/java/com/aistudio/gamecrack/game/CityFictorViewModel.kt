@@ -671,15 +671,35 @@ class CityFictorViewModel(application: Application) : AndroidViewModel(applicati
                             persist()
                             showToast("Model 3D '${asset.fileName}' langsung dirender di dekatmu!")
                         }
-                        ExternalFileKind.GLB_MODEL, ExternalFileKind.GLTF_MODEL -> {
-                            _uiState.update {
-                                it.copy(
-                                    importedExternalAssetName = asset.fileName,
-                                    importedExternalAssetSummary = asset.summary
-                                )
+                        ExternalFileKind.GLB_MODEL -> {
+                            val vertices = asset.meshVertices
+                            if (vertices != null) {
+                                setup.customObjVertices = vertices
+                                setup.customObjName = asset.fileName
+                                setup.customObjX = (setup.playerX + 3.2f).coerceIn(-setup.mapBoundX + 3f, setup.mapBoundX - 3f)
+                                setup.customObjZ = (setup.playerZ - 1.5f).coerceIn(-setup.mapBoundZ + 3f, setup.mapBoundZ - 3f)
+                                setup.customObjVersion += 1
+                                _uiState.update {
+                                    it.copy(importedExternalAssetName = asset.fileName, importedExternalAssetSummary = asset.summary)
+                                }
+                                audioEngine.playBuild()
+                                persist()
+                                showToast("Model GLB '${asset.fileName}' berhasil dimasukkan ke dunia 3D.")
+                            } else {
+                                showToast("GLB belum memiliki geometri yang bisa dirender.")
                             }
-                            audioEngine.playCoin()
-                            showToast("${asset.kind.label} dikenali: ${asset.summary}")
+                        }
+                        ExternalFileKind.GLTF_MODEL -> {
+                            _uiState.update {
+                                it.copy(importedExternalAssetName = asset.fileName, importedExternalAssetSummary = asset.summary)
+                            }
+                            showToast("GLTF dikenali. Untuk render otomatis, gunakan GLB mandiri atau sertakan file buffer/teksturnya.")
+                        }
+                        ExternalFileKind.FBX_MODEL, ExternalFileKind.ZIP_ARCHIVE -> {
+                            _uiState.update {
+                                it.copy(importedExternalAssetName = asset.fileName, importedExternalAssetSummary = asset.summary)
+                            }
+                            showToast(asset.summary)
                         }
                         ExternalFileKind.TEXTURE_IMAGE -> {
                             val path = asset.texturePath
