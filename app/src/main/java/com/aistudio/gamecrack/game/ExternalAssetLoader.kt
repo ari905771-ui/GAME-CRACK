@@ -10,12 +10,15 @@ import java.io.File
 import java.io.FileOutputStream
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
+import java.util.zip.ZipInputStream
 import kotlin.math.sqrt
 
 enum class ExternalFileKind(val label: String) {
     OBJ_MODEL("Model 3D (.OBJ)"),
     GLB_MODEL("Model 3D (.GLB)"),
     GLTF_MODEL("Model 3D (.GLTF)"),
+    FBX_MODEL("Model 3D (.FBX)"),
+    ZIP_PACKAGE("Paket Model (.ZIP)"),
     FBX_MODEL("Model 3D (.FBX)"),
     ZIP_ARCHIVE("Arsip ZIP / Paket Model 3D"),
     TEXTURE_IMAGE("Tekstur Gambar"),
@@ -51,6 +54,8 @@ object ExternalAssetLoader {
                 lower.endsWith(".obj") || mime.contains("obj") -> loadObj(context, uri, fileName)
                 lower.endsWith(".glb") || mime.contains("gltf-binary") -> loadGlbInfo(context, uri, fileName)
                 lower.endsWith(".gltf") || mime.contains("gltf+json") -> loadGltfInfo(context, uri, fileName)
+                lower.endsWith(".fbx") -> loadFbxInfo(context, uri, fileName)
+                lower.endsWith(".zip") || mime.contains("zip") -> inspectZip(context, uri, fileName)
                 lower.endsWith(".fbx") -> ImportedExternalAsset(fileName, ExternalFileKind.FBX_MODEL, "File FBX dikenali. Konversi ke GLB/GLTF atau OBJ diperlukan sebelum dirender.")
                 lower.endsWith(".zip") || mime.contains("zip") -> inspectZip(context, uri, fileName)
                 mime.startsWith("image/") || lower.endsWith(".png") || lower.endsWith(".jpg") || lower.endsWith(".jpeg") || lower.endsWith(".webp") -> {
@@ -281,6 +286,39 @@ object ExternalAssetLoader {
         )
     }
 
+    private fun loadFbxInfo(context: Context, uri: Uri, fileName: String): ImportedExternalAsset {
+        val header = context.contentResolver.openInputStream(uri)?.use { stream ->
+            val bytes = ByteArray(23)
+            val count = stream.read(bytes)
+            bytes.decodeToString(0, count.coerceAtLeast(0))
+        }.orEmpty()
+        val valid = header.startsWith("Kaydara FBX Binary") || header.startsWith("; FBX")
+        return ImportedExternalAsset(fileName, ExternalFileKind.FBX_MODEL,
+            if (valid) "Format FBX dikenali. Impor geometri FBX langsung belum tersedia pada renderer ini."
+            else "Ekstensi FBX terdeteksi, tetapi header file tidak cocok.")
+    }
+
+    private fun inspectZip(context: Context, uri: Uri, fileName: String): ImportedExternalAsset {
+        val names = mutableListOf<String>()
+        context.contentResolver.openInputStream(uri)?.use { input ->
+            ZipInputStream(input).use { zip ->
+                var entry = zip.nextEntry
+                while (entry != null && names.size < 2000) {
+                    if (!entry.isDirectory) names.add(entry.name)
+                    entry = zip.nextEntry
+                }
+            }
+        } ?: error("Tidak dapat membuka arsip ZIP.")
+        val models = names.filter {
+            val n = it.lowercase()
+            n.endsWith(".obj") || n.endsWith(".glb") || n.endsWith(".gltf") || n.endsWith(".fbx")
+        }
+        val preview = models.take(8).joinToString(", ")
+        val summary = if (models.isEmpty())
+            "ZIP terbaca (${names.size} file), tetapi tidak ditemukan OBJ/GLB/GLTF/FBX."
+        else "ZIP terbaca (${names.size} file). Model ditemukan: $preview. Ekstraksi dan pemuatan model dari ZIP belum otomatis."
+        return ImportedExternalAsset(fileName, ExternalFileKind.ZIP_PACKAGE, summary)
+    }
     private fun parseGltfStats(jsonText: String): String = runCatching {
         val obj = JSONObject(jsonText)
         val meshes = obj.optJSONArray("meshes")?.length() ?: 0
