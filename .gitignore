@@ -15,6 +15,7 @@ captures/
 .cxx/
 *.aab
 *.apk
+!app/City-Fictor.apk
 output-metadata.json
 
 # IntelliJ

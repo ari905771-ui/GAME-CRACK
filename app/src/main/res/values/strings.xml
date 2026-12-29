@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">City-Fictor</string>
+    <string name="play_button">PLAY</string>
+    <string name="title_tagline">Perpaduan Desa &amp; Kota • Shader Smooth 3D</string>
+    <string name="action_jump">Lompat</string>
+    <string name="action_interact">Aksi</string>
+    <string name="action_phone">HP</string>
+    <string name="action_close">Tutup</string>
+    <string name="action_back">Kembali</string>
+    <string name="action_reset_pos">Reset</string>
+    <string name="zone_village">Zona Desa</string>
+    <string name="zone_bridge">Jembatan Desa–Kota</string>
+    <string name="zone_city">Zona Kota</string>
+    <string name="time_day">Siang</string>
+    <string name="time_sunset">Senja</string>
+    <string name="time_night">Malam</string>
+    <string name="sim_badge">Simulasi Virtual</string>
+    <string name="cd_joystick">Joystick pergerakan karakter</string>
+    <string name="cd_jump">Tombol lompat karakter</string>
+    <string name="cd_interact">Interaksi dengan NPC atau misi</string>
+    <string name="cd_open_phone">Buka HP di dalam game</string>
+    <string name="cd_close_phone">Tutup HP</string>
+    <string name="cd_time_toggle">Ubah waktu dan pencahayaan shader</string>
+    <string name="cd_open_chrome">Buka pencarian di Google Chrome</string>
+    <string name="cd_home_phone">Kembali ke layar utama HP</string>
+    <string name="cd_mission_icon">Misi dan Event</string>
+    <string name="cd_reset_player">Kembalikan posisi karakter</string>
+    <string name="chrome_open_error">Tidak dapat membuka Chrome/peramban di perangkat ini.</string>
+</resources>
