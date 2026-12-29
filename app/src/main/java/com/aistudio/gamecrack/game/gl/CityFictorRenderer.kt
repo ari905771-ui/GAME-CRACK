@@ -267,21 +267,40 @@ class CityFictorRenderer(
         // Player character (hidden inside enclosed car; visible riding on motorbike)
         if (setup.activeVehicleMode != VehicleMode.CAR) {
             val ridingBike = setup.activeVehicleMode == VehicleMode.MOTORBIKE
-            drawCharacter(
-                x = setup.playerX,
-                y = setup.playerY + (if (ridingBike) 0.46f else 0f),
-                z = setup.playerZ,
-                yawDeg = setup.playerYawDeg,
-                walkPhase = if (ridingBike) 0f else setup.walkPhase,
-                moveAmt = if (ridingBike) 0f else setup.currentMoveAmount,
-                jacketColor = setup.customJacketOverride ?: setup.playerJacketColor,
-                visorColor = setup.customVisorOverride ?: setup.playerVisorColor,
-                headgear = setup.playerHeadgear,
-                hasPhone = setup.isPhoneRaised && !ridingBike,
-                hasDrone = setup.hasHoverDrone,
-                t = t, nightFactor = nightFactor,
-                shadowOffX = shadowOffX, shadowOffZ = shadowOffZ
-            )
+            val importedPlayer = ensureImportedCharacterMesh()
+            if (importedPlayer != null) {
+                // The uploaded GLB is normalized to 4.2 world units high.
+                // Keep the original mesh centered on the player and rotate with movement.
+                val playerY = setup.playerY + (if (ridingBike) 0.46f else 0f)
+                val shadowScale = 0.78f
+                drawMesh(
+                    discMesh, setup.playerX + shadowOffX * 0.6f,
+                    setup.groundHeightAt(setup.playerX, setup.playerZ) + 0.035f,
+                    setup.playerZ + shadowOffZ * 0.6f,
+                    shadowScale, 1f, shadowScale, 0f, 0.04f, 0.06f, 0.08f, alpha = 0.42f
+                )
+                drawMesh(
+                    importedPlayer, setup.playerX, playerY, setup.playerZ,
+                    0.5f, 0.5f, 0.5f, setup.playerYawDeg,
+                    0.92f, 0.90f, 0.86f, shininess = 34f, spec = 0.22f, rim = 0.18f
+                )
+            } else {
+                drawCharacter(
+                    x = setup.playerX,
+                    y = setup.playerY + (if (ridingBike) 0.46f else 0f),
+                    z = setup.playerZ,
+                    yawDeg = setup.playerYawDeg,
+                    walkPhase = if (ridingBike) 0f else setup.walkPhase,
+                    moveAmt = if (ridingBike) 0f else setup.currentMoveAmount,
+                    jacketColor = setup.customJacketOverride ?: setup.playerJacketColor,
+                    visorColor = setup.customVisorOverride ?: setup.playerVisorColor,
+                    headgear = setup.playerHeadgear,
+                    hasPhone = setup.isPhoneRaised && !ridingBike,
+                    hasDrone = setup.hasHoverDrone,
+                    t = t, nightFactor = nightFactor,
+                    shadowOffX = shadowOffX, shadowOffZ = shadowOffZ
+                )
+            }
         }
 
         // 3D Slanted Rain Streaks when raining outdoors
@@ -653,7 +672,7 @@ class CityFictorRenderer(
         (hex and 0xFFL) / 255f
     )
 
-    private fun drawCustomImportedObj(t: Float, nightFactor: Float, sOffX: Float, sOffZ: Float) {
+    private fun ensureImportedCharacterMesh(): GlMesh? {
         val ver = setup.customObjVersion
         if (ver != builtObjVersion) {
             builtObjVersion = ver
@@ -662,7 +681,11 @@ class CityFictorRenderer(
                 runCatching { GlMesh(verts) }.getOrNull()
             } else null
         }
-        val mesh = customObjMesh ?: return
+        return customObjMesh
+    }
+
+    private fun drawCustomImportedObj(t: Float, nightFactor: Float, sOffX: Float, sOffZ: Float) {
+        val mesh = ensureImportedCharacterMesh() ?: return
         val ox = setup.customObjX
         val oz = setup.customObjZ
         drawMesh(discMesh, ox + sOffX * 0.5f, 0.03f, oz + sOffZ * 0.5f, 4.4f, 1f, 4.4f, 0f, 0.04f, 0.06f, 0.08f, alpha = 0.38f)
