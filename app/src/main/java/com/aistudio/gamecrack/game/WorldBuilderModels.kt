@@ -75,7 +75,7 @@ data class WorldPresetSpec(
 )
 
 object WorldBuilderCatalog {
-    const val MAX_PLACED_OBJECTS = 60
+    const val MAX_PLACED_OBJECTS = 180
 
     val paletteColors: List<Pair<String, Long>> = listOf(
         "Cyan" to 0xFF00D4B4,
@@ -387,7 +387,7 @@ object CityBlueprintCodec {
 
     fun decode(raw: String): Result<Pair<CityWorldConfig, List<PlacedWorldObject>>> = runCatching {
         val trimmed = raw.trim()
-        require(trimmed.startsWith("{") && trimmed.length <= 64_000) {
+        require(trimmed.startsWith("{") && trimmed.length <= 256_000) {
             "Format kode blueprint JSON tidak valid."
         }
         val root = JSONObject(trimmed)
