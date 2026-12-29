@@ -18,7 +18,6 @@ enum class ExternalFileKind(val label: String) {
     GLB_MODEL("Model 3D (.GLB)"),
     GLTF_MODEL("Model 3D (.GLTF)"),
     FBX_MODEL("Model 3D (.FBX)"),
-    ZIP_PACKAGE("Paket Model (.ZIP)"),
     FBX_MODEL("Model 3D (.FBX)"),
     ZIP_ARCHIVE("Arsip ZIP / Paket Model 3D"),
     TEXTURE_IMAGE("Tekstur Gambar"),
@@ -41,6 +40,7 @@ data class ImportedExternalAsset(
 
 object ExternalAssetLoader {
     private const val MAX_OBJ_BYTES = 8 * 1024 * 1024 // 8 MB safety limit
+    private const val MAX_GLB_BYTES = 32 * 1024 * 1024 // 32 MB safety limit
     private const val MAX_TRIANGLES = 12_000          // keeps 60 FPS on mobile GLES2
     private const val SAVED_OBJ_NAME = "imported_custom.obj"
 
@@ -55,8 +55,6 @@ object ExternalAssetLoader {
                 lower.endsWith(".glb") || mime.contains("gltf-binary") -> loadGlbInfo(context, uri, fileName)
                 lower.endsWith(".gltf") || mime.contains("gltf+json") -> loadGltfInfo(context, uri, fileName)
                 lower.endsWith(".fbx") -> loadFbxInfo(context, uri, fileName)
-                lower.endsWith(".zip") || mime.contains("zip") -> inspectZip(context, uri, fileName)
-                lower.endsWith(".fbx") -> ImportedExternalAsset(fileName, ExternalFileKind.FBX_MODEL, "File FBX dikenali. Konversi ke GLB/GLTF atau OBJ diperlukan sebelum dirender.")
                 lower.endsWith(".zip") || mime.contains("zip") -> inspectZip(context, uri, fileName)
                 mime.startsWith("image/") || lower.endsWith(".png") || lower.endsWith(".jpg") || lower.endsWith(".jpeg") || lower.endsWith(".webp") -> {
                     val (path, hex) = CharacterProfileCodec.saveAvatarAndSampleColor(context, uri).getOrThrow()
@@ -242,36 +240,151 @@ object ExternalAssetLoader {
     }
 
     private fun loadGlbInfo(context: Context, uri: Uri, fileName: String): ImportedExternalAsset {
-        val header = ByteArray(20)
-        val read = context.contentResolver.openInputStream(uri)?.use { stream ->
-            val hRead = stream.read(header)
-            if (hRead < 20) error("Header GLB terlalu pendek.")
-            val bb = ByteBuffer.wrap(header).order(ByteOrder.LITTLE_ENDIAN)
-            val magic = bb.int // "glTF" = 0x46546C67
-            val version = bb.int
-            val totalLen = bb.int
-            val chunkLen = bb.int
-            val chunkType = bb.int // "JSON" = 0x4E4F534A
-            val isGlb = magic == 0x46546C67
-            val jsonSnippet = if (isGlb && chunkType == 0x4E4F534A && chunkLen in 2..200_000) {
-                val jBytes = ByteArray(chunkLen)
-                var got = 0
-                while (got < chunkLen) {
-                    val r = stream.read(jBytes, got, chunkLen - got)
-                    if (r <= 0) break
-                    got += r
-                }
-                jBytes.decodeToString(0, got)
-            } else null
-
-            val stats = jsonSnippet?.let { parseGltfStats(it) } ?: "versi $version, ${totalLen / 1024} KB"
-            return ImportedExternalAsset(
-                fileName = fileName,
-                kind = ExternalFileKind.GLB_MODEL,
-                summary = if (isGlb) "GLB dikenali: $stats" else "Berkas biner tidak diawali header glTF."
-            )
+        val bytes = context.contentResolver.openInputStream(uri)?.use { it.readBytes() }
+            ?: error("Tidak dapat membaca berkas GLB.")
+        require(bytes.size in 20..MAX_GLB_BYTES) { "Berkas GLB kosong atau terlalu besar (maks 32 MB)." }
+        val header = ByteBuffer.wrap(bytes).order(ByteOrder.LITTLE_ENDIAN)
+        require(header.int == 0x46546C67) { "Header GLB tidak valid." }
+        val version = header.int
+        require(version == 2) { "GLB versi $version belum didukung; gunakan glTF 2.0." }
+        val declaredLength = header.int
+        require(declaredLength <= bytes.size && declaredLength >= 20) { "Ukuran GLB tidak valid." }
+        val jsonLength = header.int
+        val jsonType = header.int
+        require(jsonType == 0x4E4F534A && jsonLength in 2..200_000 && header.position() + jsonLength <= declaredLength) {
+            "Chunk JSON GLB tidak valid."
         }
-        return ImportedExternalAsset(fileName, ExternalFileKind.GLB_MODEL, "GLB dibaca ($read).")
+        val jsonBytes = ByteArray(jsonLength)
+        header.get(jsonBytes)
+        val json = JSONObject(jsonBytes.decodeToString().trimEnd('\u0000', ' ', '\n', '\r', '\t'))
+        require(header.position() + 8 <= declaredLength) { "Chunk BIN GLB tidak ditemukan." }
+        val binLength = header.int
+        val binType = header.int
+        require(binType == 0x004E4942 && binLength >= 0 && header.position().toLong() + binLength <= declaredLength) {
+            "Chunk BIN GLB tidak valid."
+        }
+        val bin = ByteBuffer.wrap(bytes, header.position(), binLength).slice().order(ByteOrder.LITTLE_ENDIAN)
+        val bufferViews = json.optJSONArray("bufferViews") ?: error("GLB tidak memiliki bufferViews.")
+        val accessors = json.optJSONArray("accessors") ?: error("GLB tidak memiliki accessors.")
+        val meshes = json.optJSONArray("meshes") ?: error("GLB tidak memiliki mesh.")
+
+        fun accessorInfo(index: Int): Triple<JSONObject, Int, Int> {
+            require(index in 0 until accessors.length()) { "Accessor GLB di luar batas." }
+            val accessor = accessors.getJSONObject(index)
+            val viewIndex = accessor.optInt("bufferView", -1)
+            require(viewIndex in 0 until bufferViews.length()) { "BufferView GLB tidak valid." }
+            val view = bufferViews.getJSONObject(viewIndex)
+            val componentType = accessor.optInt("componentType")
+            val components = when (accessor.optString("type")) {
+                "SCALAR" -> 1
+                "VEC2" -> 2
+                "VEC3" -> 3
+                "VEC4" -> 4
+                else -> error("Tipe accessor GLB belum didukung.")
+            }
+            val componentBytes = when (componentType) {
+                5121 -> 1
+                5123 -> 2
+                5125, 5126 -> 4
+                else -> error("Tipe komponen GLB belum didukung.")
+            }
+            val offset = view.optInt("byteOffset", 0) + accessor.optInt("byteOffset", 0)
+            val stride = view.optInt("byteStride", componentBytes * components)
+            require(offset >= 0 && stride >= componentBytes * components && offset < bin.limit()) {
+                "Offset/stride accessor GLB tidak valid."
+            }
+            return Triple(accessor, offset, stride)
+        }
+        fun readFloat(info: Triple<JSONObject, Int, Int>, element: Int, component: Int): Float {
+            val (accessor, offset, stride) = info
+            val byteOffset = offset + element * stride + component * 4
+            require(accessor.optInt("componentType") == 5126 && byteOffset >= 0 && byteOffset + 4 <= bin.limit()) {
+                "Data vertex GLB harus berupa float yang valid."
+            }
+            return bin.getFloat(byteOffset)
+        }
+        fun readIndex(info: Triple<JSONObject, Int, Int>, element: Int): Int {
+            val (accessor, offset, stride) = info
+            val byteOffset = offset + element * stride
+            require(byteOffset >= 0 && byteOffset < bin.limit()) { "Indeks GLB di luar batas." }
+            return when (accessor.optInt("componentType")) {
+                5121 -> bin.get(byteOffset).toInt() and 0xff
+                5123 -> bin.getShort(byteOffset).toInt() and 0xffff
+                5125 -> bin.getInt(byteOffset)
+                else -> error("Format indeks GLB tidak didukung.")
+            }
+        }
+
+        val out = ArrayList<Float>(MAX_TRIANGLES * 18)
+        var triangleCount = 0
+        for (meshIndex in 0 until meshes.length()) {
+            val primitives = meshes.getJSONObject(meshIndex).optJSONArray("primitives") ?: continue
+            for (primitiveIndex in 0 until primitives.length()) {
+                if (triangleCount >= MAX_TRIANGLES) break
+                val primitive = primitives.getJSONObject(primitiveIndex)
+                if (primitive.optInt("mode", 4) != 4) continue
+                val attributes = primitive.optJSONObject("attributes") ?: continue
+                val positionIndex = attributes.optInt("POSITION", -1)
+                if (positionIndex < 0) continue
+                val positions = accessorInfo(positionIndex)
+                val vertexCount = positions.first.optInt("count")
+                if (vertexCount <= 0) continue
+                val normals = attributes.optInt("NORMAL", -1).takeIf { it >= 0 }?.let(::accessorInfo)
+                val indexInfo = primitive.optInt("indices", -1).takeIf { it >= 0 }?.let(::accessorInfo)
+                val indexCount = indexInfo?.first?.optInt("count") ?: vertexCount
+                val usableCount = minOf(indexCount, (MAX_TRIANGLES - triangleCount) * 3)
+                var cursor = 0
+                while (cursor + 2 < usableCount) {
+                    val ia = indexInfo?.let { readIndex(it, cursor) } ?: cursor
+                    val ib = indexInfo?.let { readIndex(it, cursor + 1) } ?: cursor + 1
+                    val ic = indexInfo?.let { readIndex(it, cursor + 2) } ?: cursor + 2
+                    cursor += 3
+                    if (ia !in 0 until vertexCount || ib !in 0 until vertexCount || ic !in 0 until vertexCount) continue
+                    val a = floatArrayOf(readFloat(positions, ia, 0), readFloat(positions, ia, 1), readFloat(positions, ia, 2))
+                    val b = floatArrayOf(readFloat(positions, ib, 0), readFloat(positions, ib, 1), readFloat(positions, ib, 2))
+                    val c = floatArrayOf(readFloat(positions, ic, 0), readFloat(positions, ic, 1), readFloat(positions, ic, 2))
+                    val flat = computeFaceNormal(a, b, c)
+                    val na = normals?.let { floatArrayOf(readFloat(it, ia, 0), readFloat(it, ia, 1), readFloat(it, ia, 2)) } ?: flat
+                    val nb = normals?.let { floatArrayOf(readFloat(it, ib, 0), readFloat(it, ib, 1), readFloat(it, ib, 2)) } ?: flat
+                    val nc = normals?.let { floatArrayOf(readFloat(it, ic, 0), readFloat(it, ic, 1), readFloat(it, ic, 2)) } ?: flat
+                    for ((point, normal) in listOf(a to na, b to nb, c to nc)) {
+                        out.add(point[0]); out.add(point[1]); out.add(point[2])
+                        out.add(normal[0]); out.add(normal[1]); out.add(normal[2])
+                    }
+                    triangleCount++
+                }
+            }
+        }
+        require(triangleCount > 0) { "GLB valid, tetapi tidak ditemukan segitiga mesh yang dapat dirender." }
+        var minX = Float.MAX_VALUE; var maxX = -Float.MAX_VALUE
+        var minY = Float.MAX_VALUE; var maxY = -Float.MAX_VALUE
+        var minZ = Float.MAX_VALUE; var maxZ = -Float.MAX_VALUE
+        for (i in out.indices step 6) {
+            minX = minOf(minX, out[i]); maxX = maxOf(maxX, out[i])
+            minY = minOf(minY, out[i + 1]); maxY = maxOf(maxY, out[i + 1])
+            minZ = minOf(minZ, out[i + 2]); maxZ = maxOf(maxZ, out[i + 2])
+        }
+        val centerX = (minX + maxX) * 0.5f
+        val centerZ = (minZ + maxZ) * 0.5f
+        val scale = 4.2f / maxOf(maxX - minX, maxY - minY, maxZ - minZ, 0.001f)
+        val vertices = FloatArray(out.size)
+        for (i in out.indices step 6) {
+            vertices[i] = (out[i] - centerX) * scale
+            vertices[i + 1] = (out[i + 1] - minY) * scale
+            vertices[i + 2] = (out[i + 2] - centerZ) * scale
+            vertices[i + 3] = out[i + 3]
+            vertices[i + 4] = out[i + 4]
+            vertices[i + 5] = out[i + 5]
+        }
+        val stats = meshes.length().toString() + " mesh, " + triangleCount + " segitiga dirender (batas performa 12.000)"
+        return ImportedExternalAsset(
+            fileName = fileName,
+            kind = ExternalFileKind.GLB_MODEL,
+            summary = "Model GLB berhasil dimuat ke dunia 3D: $stats.",
+            vertexCount = triangleCount * 3,
+            triangleCount = triangleCount,
+            meshVertices = vertices
+        )
     }
 
     private fun loadGltfInfo(context: Context, uri: Uri, fileName: String): ImportedExternalAsset {
@@ -298,27 +411,6 @@ object ExternalAssetLoader {
             else "Ekstensi FBX terdeteksi, tetapi header file tidak cocok.")
     }
 
-    private fun inspectZip(context: Context, uri: Uri, fileName: String): ImportedExternalAsset {
-        val names = mutableListOf<String>()
-        context.contentResolver.openInputStream(uri)?.use { input ->
-            ZipInputStream(input).use { zip ->
-                var entry = zip.nextEntry
-                while (entry != null && names.size < 2000) {
-                    if (!entry.isDirectory) names.add(entry.name)
-                    entry = zip.nextEntry
-                }
-            }
-        } ?: error("Tidak dapat membuka arsip ZIP.")
-        val models = names.filter {
-            val n = it.lowercase()
-            n.endsWith(".obj") || n.endsWith(".glb") || n.endsWith(".gltf") || n.endsWith(".fbx")
-        }
-        val preview = models.take(8).joinToString(", ")
-        val summary = if (models.isEmpty())
-            "ZIP terbaca (${names.size} file), tetapi tidak ditemukan OBJ/GLB/GLTF/FBX."
-        else "ZIP terbaca (${names.size} file). Model ditemukan: $preview. Ekstraksi dan pemuatan model dari ZIP belum otomatis."
-        return ImportedExternalAsset(fileName, ExternalFileKind.ZIP_PACKAGE, summary)
-    }
     private fun parseGltfStats(jsonText: String): String = runCatching {
         val obj = JSONObject(jsonText)
         val meshes = obj.optJSONArray("meshes")?.length() ?: 0
