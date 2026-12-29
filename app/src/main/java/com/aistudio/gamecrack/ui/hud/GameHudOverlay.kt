@@ -200,6 +200,7 @@ fun GameHudOverlay(
                         HudIconCircle(onClick = onReturnTitle, tag = "hud_home_button") {
                             Icon(Icons.Rounded.Home, contentDescription = stringResource(R.string.action_back), tint = MaterialTheme.colorScheme.onSurface, modifier = Modifier.size(19.dp))
                         }
+                        HudProfileCard(zoneName = state.zoneName, cashLabel = formatIdrCompact(state.wallet.cashIdr))
                         Row(
                             horizontalArrangement = Arrangement.spacedBy(5.dp),
                             modifier = Modifier.horizontalScroll(rememberScrollState())
@@ -494,6 +495,26 @@ fun GameHudOverlay(
                         }
                     }
                 }
+            }
+        }
+    }
+}
+
+@Composable
+private fun HudProfileCard(zoneName: String, cashLabel: String) {
+    Surface(
+        shape = MaterialTheme.shapes.medium,
+        color = Color(0xEDEB453F),
+        border = BorderStroke(1.dp, Color.White.copy(alpha = 0.72f))
+    ) {
+        Column(
+            modifier = Modifier.padding(horizontal = 9.dp, vertical = 5.dp),
+            verticalArrangement = Arrangement.spacedBy(1.dp)
+        ) {
+            Text(zoneName.uppercase(), style = MaterialTheme.typography.labelSmall, color = Color.White, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.dp)) {
+                Text("LV. 1", style = MaterialTheme.typography.labelSmall, color = Color.White)
+                Text(cashLabel, style = MaterialTheme.typography.labelMedium, color = Color.White)
             }
         }
     }
